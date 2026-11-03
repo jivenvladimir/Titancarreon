@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Choose a website direction for Titan Carreon Productions.">
+  <title>Titan Carreon — Choose a Website Direction</title>
+  <style>
+    :root { --ink:#161613; --paper:#efebe1; --gold:#b5965b; --line:rgba(22,22,19,.2); --serif:Georgia,"Times New Roman",serif; --sans:Arial,Helvetica,sans-serif; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); }
+    a { color:inherit; }
+    video { display:block; width:100%; height:100%; object-fit:cover; }
+    .masthead { min-height:46vh; padding:3vw 4vw 5vw; display:flex; flex-direction:column; justify-content:space-between; border-bottom:1px solid var(--line); overflow:hidden; }
+    .nav { display:flex; justify-content:space-between; align-items:center; gap:2rem; }
+    .logo { font-size:.72rem; font-weight:800; letter-spacing:.17em; text-transform:uppercase; }
+    .edition { font:italic 1rem var(--serif); color:#625f58; }
+    h1 { margin:8vw 0 0; max-width:1100px; font:400 clamp(3.4rem,8vw,8.5rem)/.82 var(--serif); letter-spacing:-.065em; animation:riseIn 1s cubic-bezier(.2,.8,.2,1) both; }
+    h1 em { color:var(--gold); font-weight:400; }
+    .intro { display:flex; justify-content:space-between; align-items:end; gap:4rem; margin-top:3rem; }
+    .intro p { max-width:550px; margin:0; font:1.25rem/1.5 var(--serif); }
+    .intro span, .eyebrow { font-size:.62rem; font-weight:800; letter-spacing:.18em; text-transform:uppercase; }
+    .concepts { padding:6vw 4vw 9vw; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.5vw; }
+    .concept { position:relative; min-height:68vh; overflow:hidden; background:#24231f; color:white; text-decoration:none; opacity:0; transform:translateY(45px); transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1); }
+    .concept.in-view { opacity:1; transform:translateY(0); }
+    .concept:nth-child(2) { transition-delay:.12s; }
+    .concept:nth-child(3) { transition-delay:.24s; }
+    .concept video { position:absolute; inset:0; filter:saturate(.72) brightness(.65); transition:transform .8s ease,filter .8s ease; }
+    .concept::after { content:""; position:absolute; inset:0; border:1px solid rgba(255,255,255,.22); margin:.8rem; pointer-events:none; }
+    .concept:hover video { transform:scale(1.035); filter:saturate(.9) brightness(.48); }
+    .concept-copy { position:relative; z-index:2; min-height:68vh; padding:2rem; display:flex; flex-direction:column; justify-content:space-between; }
+    .concept-no { font-size:.62rem; font-weight:800; letter-spacing:.18em; text-transform:uppercase; }
+    .concept h2 { margin:0 0 .7rem; font:400 clamp(2.4rem,4vw,5rem)/.9 var(--serif); letter-spacing:-.045em; }
+    .concept h2 em { display:block; font-weight:400; color:#dbc18a; }
+    .concept p { max-width:300px; margin:0 0 1.5rem; color:rgba(255,255,255,.75); line-height:1.5; }
+    .open { display:inline-flex; align-items:center; gap:.7rem; font-size:.64rem; font-weight:800; letter-spacing:.15em; text-transform:uppercase; }
+    .open::after { content:"→"; font-size:1rem; transition:transform .25s ease; }
+    .concept:hover .open::after { transform:translateX(.35rem); }
+    footer { margin:0 4vw; padding:1.6rem 0 2.5rem; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:2rem; font-size:.62rem; letter-spacing:.1em; text-transform:uppercase; }
+    @media (max-width:900px) { .concepts { grid-template-columns:1fr; gap:1rem; } .concept,.concept-copy { min-height:58vh; } .intro { align-items:start; flex-direction:column; gap:1rem; } }
+    @media (max-width:560px) { .masthead { min-height:52vh; padding:1.5rem; } .concepts { padding:1rem 1rem 5rem; } .concept-copy { padding:1.5rem; } footer { flex-direction:column; margin-inline:1rem; } }
+    @keyframes riseIn { from { opacity:0; transform:translateY(50px); } to { opacity:1; transform:translateY(0); } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition-duration:.01ms!important; } .concept { opacity:1; transform:none; } }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <nav class="nav"><span class="logo">Titan Carreon Productions</span><span class="edition">Website direction study · 2026</span></nav>
+    <div>
+      <h1>Choose how your <em>stories move.</em></h1>
+      <div class="intro"><p>Three original directions built around your existing wedding films, services, and nostalgic storytelling style.</p><span>Select a concept below</span></div>
+    </div>
+  </header>
+
+  <main class="concepts">
+    <a class="concept" href="design-1-editorial.html">
+      <video autoplay muted loop playsinline preload="metadata"><source src="https://video.wixstatic.com/video/a79c9c_31869f76e82847609412d8001538e74d/1080p/mp4/file.mp4" type="video/mp4"></video>
+      <div class="concept-copy"><span class="concept-no">Concept 01 / Light</span><div><h2>Editorial <em>Heirloom</em></h2><p>Warm, refined and spacious. A luxury editorial experience with calm storytelling.</p><span class="open">Open concept</span></div></div>
+    </a>
+    <a class="concept" href="design-2-cinematic.html">
+      <video autoplay muted loop playsinline preload="metadata"><source src="https://video.wixstatic.com/video/3c97d3_cbe184131520477aa07a40be45628b1b/1080p/mp4/file.mp4" type="video/mp4"></video>
+      <div class="concept-copy"><span class="concept-no">Concept 02 / Dark</span><div><h2>Cinematic <em>Premiere</em></h2><p>Bold, modern and high-impact. A movie-poster approach to wedding storytelling.</p><span class="open">Open concept</span></div></div>
+    </a>
+    <a class="concept" href="design-3-video.html">
+      <video autoplay muted loop playsinline preload="metadata"><source src="https://video.wixstatic.com/video/a79c9c_31869f76e82847609412d8001538e74d/1080p/mp4/file.mp4" type="video/mp4"></video>
+      <div class="concept-copy"><span class="concept-no">Concept 03 / Film only</span><div><h2>Moving <em>Stories</em></h2><p>Full-screen, video-only chapters with minimal type and immersive pacing.</p><span class="open">Open concept</span></div></div>
+    </a>
+  </main>
+  <footer><span>© Titan Carreon Productions</span><span>Austral, NSW · Photography & cinematography</span></footer>
+  <script>
+    const observer=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>isIntersecting?target.play().catch(()=>{}):target.pause()),{threshold:.2});
+    document.querySelectorAll('video').forEach(video=>observer.observe(video));
+    const cardObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('in-view');}),{threshold:.15});
+    document.querySelectorAll('.concept').forEach(card=>cardObserver.observe(card));
+  </script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Immersive cinematic wedding film website concept for Titan Carreon Films.">
+  <title>Titan Carreon Films — Cinematic Concept</title>
+  <style>
+    :root {
+      --night: #0b0b0b;
+      --cream: #eee9dc;
+      --red: #c3a66a;
+      --muted: #9c9b95;
+      --line: rgba(238,233,220,.2);
+      --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--night); color: var(--cream); font-family: var(--sans); overflow-x: hidden; }
+    a { color: inherit; }
+    button, input, textarea { font: inherit; }
+    video { display: block; max-width: 100%; }
+    ::selection { color: var(--night); background: var(--red); }
+
+    .nav {
+      position: fixed; z-index: 30; inset: 0 0 auto; min-height: 76px;
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+      padding: 0 3vw; mix-blend-mode: difference; color: white;
+    }
+    .logo { font-size: .77rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; }
+    .nav-center { font: italic 1rem var(--serif); }
+    .nav-links { justify-self: end; display: flex; gap: 1.5rem; }
+    .nav-links a { font-size: .67rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
+
+    .hero { min-height: 100svh; position: relative; display: grid; align-items: end; overflow: hidden; background: #23221f; }
+    .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.72) contrast(1.06); }
+    .hero-shade { position: absolute; inset: 0; background: rgba(0,0,0,.32); }
+    .frame-corners { position: absolute; inset: 92px 3vw 3vw; border: 1px solid rgba(255,255,255,.34); pointer-events: none; }
+    .hero-copy { position: relative; z-index: 2; padding: 0 5vw 5vw; }
+    .hero-side {
+      position: absolute; z-index: 3; top: 50%; color: rgba(255,255,255,.72);
+      font-size: .58rem; font-weight: 700; letter-spacing: .24em; text-transform: uppercase;
+      writing-mode: vertical-rl; transform: translateY(-50%);
+    }
+    .hero-side.left { left: 1.4vw; transform: translateY(-50%) rotate(180deg); }
+    .hero-side.right { right: 1.4vw; }
+    .kicker, .index, .label {
+      font-size: .63rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+    }
+    .hero h1 {
+      max-width: 1200px; margin: .7rem 0 1.7rem; font-size: clamp(4.2rem, 10.5vw, 10.8rem); line-height: .76;
+      letter-spacing: -.075em; text-transform: uppercase;
+    }
+    .hero h1 span { display: block; padding-left: 12vw; font-family: var(--serif); font-weight: 400; font-style: italic; text-transform: none; letter-spacing: -.05em; }
+    .hero-bottom { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+    .hero-bottom p { max-width: 410px; margin: 0; font-size: .9rem; line-height: 1.5; }
+    .round-play {
+      width: 88px; height: 88px; flex: 0 0 auto; border-radius: 50%; border: 0; background: var(--red); color: var(--night);
+      cursor: pointer; font-size: 1.2rem; transition: transform .25s ease;
+    }
+    .round-play:hover { transform: rotate(8deg) scale(1.06); }
+
+    .ticker { overflow: hidden; border-block: 1px solid var(--line); background: var(--red); color: var(--night); }
+    .ticker-track { width: max-content; display: flex; gap: 2rem; padding: .85rem 0; animation: ticker 18s linear infinite; }
+    .ticker span { font-size: .68rem; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; white-space: nowrap; }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+
+    .manifesto { min-height: 90vh; padding: 12vw 5vw; display: grid; grid-template-columns: .45fr 1.55fr; gap: 7vw; align-items: start; }
+    .manifesto h2 { margin: 0; max-width: 1100px; font-size: clamp(3rem, 7.3vw, 8rem); line-height: .95; letter-spacing: -.055em; text-transform: uppercase; }
+    .manifesto h2 em { font-family: var(--serif); font-weight: 400; text-transform: none; color: var(--red); }
+
+    .features { padding: 0 3vw 10vw; }
+    .features-head { padding: 1.2rem 0; display: flex; justify-content: space-between; border-top: 1px solid var(--line); }
+    .feature {
+      min-height: 82vh; display: grid; grid-template-columns: 1.3fr .7fr; border-top: 1px solid var(--line); overflow: hidden;
+    }
+    .feature:nth-child(odd) { grid-template-columns: .7fr 1.3fr; }
+    .feature:nth-child(odd) .feature-media { order: 2; }
+    .feature-media { position: relative; min-height: 560px; overflow: hidden; background: #222; }
+    .feature-media video { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.08); transition: transform .9s cubic-bezier(.2,.8,.2,1), filter .9s ease; }
+    .feature:hover .feature-media video { transform: scale(1.035); filter: grayscale(0) contrast(1); }
+    .feature-copy { padding: 5vw 4vw; display: flex; flex-direction: column; justify-content: space-between; }
+    .feature-copy h3 { margin: 1rem 0; font-size: clamp(3rem, 6.8vw, 7.5rem); line-height: .82; letter-spacing: -.065em; text-transform: uppercase; }
+    .feature-copy h3 em { display: block; font: italic 400 .62em/1 var(--serif); text-transform: none; color: var(--red); }
+    .feature-copy p { max-width: 430px; color: var(--muted); line-height: 1.6; }
+    .text-play { align-self: flex-start; padding: 0 0 .45rem; border: 0; border-bottom: 1px solid var(--cream); background: transparent; color: var(--cream); cursor: pointer; font-size: .66rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+
+    .reel-strip { padding: 8vw 5vw; background: var(--cream); color: var(--night); }
+    .reel-grid { display: grid; grid-template-columns: .7fr .8fr 1.2fr; gap: 2vw; align-items: end; }
+    .reel-grid h2 { margin: 0; font-size: clamp(4rem, 9vw, 10rem); line-height: .75; letter-spacing: -.08em; text-transform: uppercase; }
+    .reel-grid h2 em { display: block; font: italic 400 .55em/1 var(--serif); text-transform: none; color: var(--red); }
+    .vertical-reel { position: relative; aspect-ratio: 9/14; overflow: hidden; background: #a6a095; transform: rotate(-2deg); }
+    .vertical-reel video, .vertical-reel img { width: 100%; height: 100%; object-fit: cover; }
+    .reel-note { align-self: center; max-width: 430px; }
+    .reel-note p { font: 1.35rem/1.45 var(--serif); }
+    .reel-note ul { padding: 0; margin: 2rem 0; list-style: none; border-top: 1px solid rgba(11,11,11,.25); }
+    .reel-note li { padding: .9rem 0; border-bottom: 1px solid rgba(11,11,11,.25); font-size: .68rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+
+    .inquiry { min-height: 90vh; padding: 10vw 5vw 4vw; display: grid; grid-template-columns: 1.1fr .9fr; gap: 9vw; }
+    .inquiry h2 { margin: .7rem 0; font-size: clamp(4rem, 9vw, 9.5rem); line-height: .77; letter-spacing: -.075em; text-transform: uppercase; }
+    .inquiry h2 em { font: italic 400 .55em/1 var(--serif); text-transform: none; color: var(--red); }
+    form { align-self: end; }
+    .field { position: relative; margin-bottom: 1.4rem; }
+    label { display: block; margin-bottom: .5rem; font-size: .58rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+    input, textarea { width: 100%; padding: .8rem 0; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--cream); outline: none; }
+    textarea { min-height: 90px; resize: vertical; }
+    input:focus, textarea:focus { border-color: var(--red); }
+    .submit { width: 100%; margin-top: 1rem; padding: 1.2rem; border: 0; background: var(--red); color: var(--night); font-size: .68rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; cursor: pointer; }
+    .form-note { min-height: 1.3rem; color: var(--red); font: italic 1rem var(--serif); }
+
+    footer { margin: 0 3vw; padding: 1.5rem 0 2.2rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 2rem; font-size: .61rem; letter-spacing: .12em; line-height: 1.5; text-transform: uppercase; }
+    footer .disclaimer { max-width: 480px; color: var(--muted); text-transform: none; letter-spacing: 0; }
+
+    .modal { position: fixed; inset: 0; z-index: 80; display: none; place-items: center; padding: 4vw; background: rgba(0,0,0,.96); }
+    .modal.open { display: grid; }
+    .modal video { width: min(1200px, 94vw); max-height: 80vh; }
+    .modal-close { position: absolute; top: 1.7rem; right: 2rem; border: 0; background: none; color: white; font-size: 2rem; cursor: pointer; }
+
+    @media (max-width: 840px) {
+      .nav { grid-template-columns: 1fr auto; }
+      .nav-center { display: none; }
+      .nav-links a:first-child { display: none; }
+      .hero-copy { padding: 0 7vw 8vw; }
+      .hero-side { display: none; }
+      .hero h1 { font-size: clamp(4rem, 19vw, 7rem); }
+      .hero h1 span { padding-left: 4vw; }
+      .hero-bottom { align-items: end; }
+      .manifesto, .inquiry { grid-template-columns: 1fr; }
+      .feature, .feature:nth-child(odd) { grid-template-columns: 1fr; }
+      .feature:nth-child(odd) .feature-media { order: 0; }
+      .feature-media { min-height: 56vh; }
+      .feature-copy { min-height: 52vh; padding: 9vw 5vw; }
+      .reel-grid { grid-template-columns: .85fr 1.15fr; }
+      .reel-grid h2 { grid-column: 1 / -1; margin-bottom: 3rem; }
+      footer { flex-direction: column; }
+    }
+    @media (max-width: 560px) {
+      .round-play { width: 68px; height: 68px; }
+      .hero-bottom p { max-width: 240px; }
+      .reel-grid { grid-template-columns: 1fr; }
+      .vertical-reel { width: 78%; margin: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .ticker-track { animation: none; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="#top">Titan Carreon / Films</a>
+    <span class="nav-center">Love, cut like cinema.</span>
+    <nav class="nav-links" aria-label="Primary navigation"><a href="#films">Films</a><a href="#inquire">Check your date</a></nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <video class="hero-video" autoplay muted loop playsinline poster="https://static.wixstatic.com/media/a79c9c_31869f76e82847609412d8001538e74df000.jpg/v1/fill/w_1600,h_1067,fp_0.50_0.50,q_90/">
+        <source src="https://video.wixstatic.com/video/a79c9c_31869f76e82847609412d8001538e74d/1080p/mp4/file.mp4" type="video/mp4">
+      </video>
+      <div class="hero-shade"></div><div class="frame-corners"></div>
+      <span class="hero-side left">Visual storytelling</span>
+      <span class="hero-side right">Wedding photography & film</span>
+      <div class="hero-copy">
+        <p class="kicker">Wedding cinema · Stories without a script</p>
+        <h1>Feel it <span>all over again.</span></h1>
+        <div class="hero-bottom">
+          <p>Unposed moments. Intentional frames. A wedding film that moves like memory and lands like a movie.</p>
+          <button class="round-play" type="button" data-video="https://video.wixstatic.com/video/a79c9c_31869f76e82847609412d8001538e74d/1080p/mp4/file.mp4" aria-label="Play showreel">▶</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true"><div class="ticker-track">
+      <span>Documentary heart</span><span>✦</span><span>Cinematic craft</span><span>✦</span><span>Photography + film</span><span>✦</span><span>Documentary heart</span><span>✦</span><span>Cinematic craft</span><span>✦</span><span>Photography + film</span><span>✦</span>
+    </div></div>
+
+    <section class="manifesto">
+      <p class="label">Our philosophy / 01</p>
+      <h2>Nothing staged.<br>Nothing generic.<br>Just the day, <em>beautifully observed.</em></h2>
+    </section>
+
+    <section class="features" id="films">
+      <div class="features-head"><span class="label">Selected films</span><span class="label">Play it loud</span></div>
+      <article class="feature">
+        <div class="feature-media"><video muted loop playsinline preload="metadata"><source src="https://video.wixstatic.com/video/3c97d3_cbe184131520477aa07a40be45628b1b/1080p/mp4/file.mp4" type="video/mp4"></video></div>
+        <div class="feature-copy">
+          <span class="index">Film 01 / Marose + Mark</span>
+          <div><h3>The day <em>you’ll relive</em></h3><p>A nostalgic wedding reel shaped around the glances, movement, and emotion that made the day yours.</p></div>
+          <button class="text-play" type="button" data-video="https://video.wixstatic.com/video/3c97d3_cbe184131520477aa07a40be45628b1b/1080p/mp4/file.mp4">Watch the film ↗</button>
+        </div>
+      </article>
+      <article class="feature">
+        <div class="feature-media"><video muted loop playsinline preload="metadata"><source src="https://video.wixstatic.com/video/a79c9c_31869f76e82847609412d8001538e74d/1080p/mp4/file.mp4" type="video/mp4"></video></div>
+        <div class="feature-copy">
+          <span class="index">Film 02 / Kalyora</span>
+          <div><h3>Exactly <em>as it felt</em></h3><p>Warm, natural storytelling for the moments you remember—and the quiet ones you almost missed.</p></div>
+          <button class="text-play" type="button" data-video="https://video.wixstatic.com/video/a79c9c_31869f76e82847609412d8001538e74d/1080p/mp4/file.mp4">Watch the film ↗</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="reel-strip">
+      <div class="reel-grid">
+        <h2>Made to <em>outlive the day.</em></h2>
+        <div class="vertical-reel"><img src="https://static.wixstatic.com/media/c837a6_b0458b28d24540328e60ac1174c25f5d~mv2.png/v1/fill/w_700,h_950,al_c,q_90/" alt="Groom kissing bride"></div>
+        <div class="reel-note">
+          <p>Your film isn’t coverage. It’s the voice note, the champagne spill, the breath before the aisle—shaped into something worth returning to.</p>
+          <ul><li>Essential · 4 hours</li><li>Classic · 9 hours</li><li>Heirloom · 12 hours</li><li>Extended cultural weddings</li></ul>
+          <span class="label">Photography · Cinematography · Combined coverage</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="inquiry" id="inquire">
+      <div><p class="label">Austral, NSW · Available for selected dates</p><h2>Your day.<br><em>Our next film.</em></h2></div>
+      <form id="inquiryForm">
+        <div class="field"><label for="couple">Your names</label><input id="couple" name="couple" required placeholder="Alex & Sam"></div>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required placeholder="you@example.com"></div>
+        <div class="field"><label for="wedding">Wedding details</label><textarea id="wedding" name="wedding" required placeholder="Date, venue, city, and the feeling you’re chasing..."></textarea></div>
+        <button class="submit" type="submit">Start the conversation →</button>
+        <p class="form-note" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <span><a href="index.html">← All concepts</a> · Concept 02</span>
+    <span class="disclaimer"><a href="mailto:info.titanfilms@gmail.com">info.titanfilms@gmail.com</a> · <a href="tel:+61417695935">+61 417 695 935</a> · <a href="https://www.instagram.com/titancarreonphotography">Instagram</a> · <a href="https://www.facebook.com/titancarreonphotography">Facebook</a> · <a href="https://www.tiktok.com/@titancarreonphotography?lang=en">TikTok</a></span>
+    <a href="design-1-editorial.html">← View Concept 01</a>
+  </footer>
+
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Film player">
+    <button class="modal-close" type="button" aria-label="Close film">×</button><video controls playsinline></video>
+  </div>
+
+  <script>
+    const modal = document.querySelector('.modal');
+    const modalVideo = modal.querySelector('video');
+    const closeModal = () => { modal.classList.remove('open'); modalVideo.pause(); modalVideo.removeAttribute('src'); document.body.style.overflow = ''; };
+    document.querySelectorAll('[data-video]').forEach(button => button.addEventListener('click', () => {
+      modalVideo.src = button.dataset.video; modal.classList.add('open'); document.body.style.overflow = 'hidden'; modalVideo.play();
+    }));
+    document.querySelector('.modal-close').addEventListener('click', closeModal);
+    modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeModal(); });
+
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      const video = entry.target; if (entry.isIntersecting) video.play().catch(() => {}); else video.pause();
+    }), { threshold: .3 });
+    document.querySelectorAll('.feature-media video').forEach(video => observer.observe(video));
+
+    document.querySelector('#inquiryForm').addEventListener('submit', event => {
+      event.preventDefault();
+      event.currentTarget.querySelector('.form-note').textContent = 'Your inquiry flow is ready to connect to your inbox or booking system.';
+    });
+  </script>
+</body>
+</html>
