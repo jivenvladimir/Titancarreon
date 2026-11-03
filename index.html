@@ -44,6 +44,7 @@
     @keyframes riseIn { from { opacity:0; transform:translateY(50px); } to { opacity:1; transform:translateY(0); } }
     @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition-duration:.01ms!important; } .concept { opacity:1; transform:none; } }
   </style>
+  <link rel="stylesheet" href="scroll-animations.css?v=20261103-2">
 </head>
 <body>
   <header class="masthead">
@@ -75,5 +76,6 @@
     const cardObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('in-view');}),{threshold:.15});
     document.querySelectorAll('.concept').forEach(card=>cardObserver.observe(card));
   </script>
+  <script src="scroll-animations.js?v=20261103-2"></script>
 </body>
 </html>

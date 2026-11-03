@@ -169,6 +169,7 @@
     }
     @media (prefers-reduced-motion:reduce) { html { scroll-snap-type:none; scroll-behavior:auto; } *,*::before,*::after { animation:none!important; transition-duration:.01ms!important; } .hero-content > *,.story-copy > *,.about-copy > *,.collections-inner > div:first-child > *,.collection,.contact-inner > div > *,.contact form { opacity:1!important; transform:none!important; } .scene-video { transform:none!important; } .scene::after { clip-path:none!important; } }
   </style>
+  <link rel="stylesheet" href="scroll-animations.css?v=20261103-2">
 </head>
 <body>
   <div class="loader" aria-hidden="true"><div class="loader-mark"><span class="loader-monogram">TC</span><span class="loader-label">Stories in motion</span><span class="loader-line"></span></div></div>
@@ -269,5 +270,6 @@
     document.querySelector('#filmInquiry').addEventListener('submit',e=>{e.preventDefault();const form=e.currentTarget;const subject=encodeURIComponent(`Wedding inquiry — ${form.querySelector('#names').value}`);const body=encodeURIComponent(`Names: ${form.querySelector('#names').value}\nEmail: ${form.querySelector('#email').value}\nDate: ${form.querySelector('#date').value}\nLocation: ${form.querySelector('#location').value}\nCoverage: ${form.querySelector('#coverage').value}\n\nStory:\n${form.querySelector('#details').value}`);form.querySelector('.status').textContent='Opening your email app…';window.location.href=`mailto:info.titanfilms@gmail.com?subject=${subject}&body=${body}`;});
     document.querySelectorAll('[data-transition]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();document.querySelector('.page-curtain').classList.add('show');setTimeout(()=>{window.location.href=link.href;},620);}));
   </script>
+  <script src="scroll-animations.js?v=20261103-2"></script>
 </body>
 </html>
