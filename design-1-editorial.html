@@ -7,11 +7,11 @@
   <title>Titan Carreon Films — Editorial Concept</title>
   <style>
     :root {
-      --paper: #f3efe6;
-      --ink: #1f211e;
-      --olive: #a68a4f;
-      --line: rgba(31, 33, 30, .2);
-      --white: #fffdf7;
+      --paper: #f7f5f0;
+      --ink: #151714;
+      --olive: #947a48;
+      --line: rgba(21, 23, 20, .15);
+      --white: #fffefa;
       --serif: Georgia, "Times New Roman", serif;
       --sans: Arial, Helvetica, sans-serif;
     }
@@ -37,9 +37,9 @@
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      min-height: 82px;
-      padding: 0 4vw;
-      background: rgba(243, 239, 230, .93);
+      min-height: 74px;
+      padding: 0 3.2vw;
+      background: rgba(247, 245, 240, .9);
       border-bottom: 1px solid var(--line);
       backdrop-filter: blur(14px);
     }
@@ -70,10 +70,10 @@
 
     .hero {
       min-height: 100svh;
-      padding: 130px 4vw 4vw;
+      padding: 112px 3.2vw 3.2vw;
       display: grid;
-      grid-template-columns: .82fr 1.18fr;
-      gap: 3vw;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 5vw;
       align-items: stretch;
     }
     .hero-copy {
@@ -85,27 +85,28 @@
     .hero h1 {
       margin: .9rem 0 2rem;
       font-family: var(--serif);
-      font-size: clamp(4rem, 8.8vw, 9rem);
+      font-size: clamp(4rem, 7.7vw, 8rem);
       font-weight: 400;
-      line-height: .78;
+      line-height: .82;
       letter-spacing: -.07em;
     }
     .hero h1 em { display: block; padding-left: 14%; font-weight: 400; }
     .hero-intro {
-      max-width: 29rem;
+      max-width: 27rem;
       margin-left: 14%;
       font-family: var(--serif);
-      font-size: clamp(1.25rem, 2vw, 2rem);
-      line-height: 1.23;
+      font-size: clamp(1.15rem, 1.7vw, 1.65rem);
+      line-height: 1.38;
     }
     .hero-foot { display: flex; align-items: end; justify-content: space-between; gap: 2rem; }
     .scroll { font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; text-decoration: none; }
     .scroll::after { content: " ↓"; }
     .hero-reel {
       position: relative;
-      min-height: 620px;
+      min-height: 600px;
       overflow: hidden;
       background: #b6b3a8;
+      border-radius: 2px;
     }
     .hero-reel video { width: 100%; height: 100%; object-fit: cover; }
     .hero-reel::after { content: ""; position: absolute; inset: 0; background: rgba(19, 21, 17, .12); pointer-events: none; }
@@ -135,21 +136,22 @@
     .play-button:hover { transform: scale(1.06); background: rgba(20,20,18,.38); }
 
     .statement {
-      padding: 11vw 8vw;
+      padding: 9vw 8vw;
       display: grid;
       grid-template-columns: .55fr 1.45fr;
       gap: 5vw;
-      border-top: 1px solid var(--line);
+      border-block: 1px solid var(--line);
+      background: var(--white);
     }
     .statement blockquote {
       margin: 0;
       max-width: 940px;
-      font: 400 clamp(2.5rem, 5.8vw, 6.4rem)/.99 var(--serif);
+      font: 400 clamp(2.5rem, 5vw, 5.5rem)/1.02 var(--serif);
       letter-spacing: -.045em;
     }
     .statement blockquote em { color: var(--olive); font-weight: 400; }
 
-    .films { padding: 0 4vw 10vw; }
+    .films { padding: 7vw 3.2vw 10vw; }
     .section-head {
       display: flex;
       align-items: end;
@@ -164,9 +166,11 @@
       grid-template-columns: 4rem minmax(190px, .7fr) 1fr auto;
       gap: 2vw;
       align-items: center;
-      padding: 1.25rem 0;
+      padding: 1rem 0;
       border-bottom: 1px solid var(--line);
+      transition: background .3s ease, padding .3s ease;
     }
+    .film:hover { padding-inline:1rem; background:var(--white); }
     .film-media { position: relative; aspect-ratio: 16/9; overflow: hidden; background: #aaa89e; }
     .film-media video { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); transition: transform .7s ease, filter .7s ease; }
     .film:hover .film-media video { transform: scale(1.035); filter: grayscale(0) contrast(1); }
@@ -177,8 +181,8 @@
     }
 
     .process {
-      padding: 9vw 4vw;
-      background: var(--ink);
+      padding: 8vw 4vw;
+      background: #171916;
       color: var(--paper);
       display: grid;
       grid-template-columns: .75fr 1.25fr;
@@ -196,9 +200,23 @@
     .step::before { content: "0" counter(steps); font-size: .65rem; letter-spacing: .14em; padding-top: .35rem; }
     .step h3 { margin: 0 0 .55rem; font: 400 1.7rem/1 var(--serif); }
     .step p { margin: 0; max-width: 36rem; color: rgba(243,239,230,.7); line-height: 1.6; }
+    .service-explorer { grid-column: 1 / -1; }
+    .service-tabs { display: flex; gap: .65rem; flex-wrap: wrap; margin: 1rem 0 2.5rem; }
+    .service-tab { padding: .75rem 1rem; border: 1px solid rgba(243,239,230,.35); color: var(--paper); background: transparent; cursor: pointer; font-size: .62rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .service-tab[aria-selected="true"] { color: var(--ink); background: var(--paper); }
+    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(243,239,230,.3); }
+    .service-card { min-height: 280px; padding: 1.6rem 1.5rem 1.5rem 0; border-right: 1px solid rgba(243,239,230,.3); display: flex; flex-direction: column; }
+    .service-card + .service-card { padding-left: 1.5rem; }
+    .service-card:last-child { border-right: 0; }
+    .service-meta { display: flex; justify-content: space-between; color: rgba(243,239,230,.65); font-size: .62rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .service-card h3 { margin: 2.5rem 0 .8rem; font: 400 clamp(1.9rem,3vw,3.1rem)/1 var(--serif); }
+    .service-card p { margin: 0 0 2rem; color: rgba(243,239,230,.7); line-height: 1.55; }
+    .book-link { margin-top: auto; align-self: flex-start; padding-bottom: .35rem; border-bottom: 1px solid var(--olive); font-size: .63rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; }
+    .service-price-note { margin:1.25rem 0 0; max-width:720px; color:rgba(243,239,230,.58); font-size:.72rem; line-height:1.5; }
+    .about-note { margin:1.4rem 0 0; max-width:30rem; color:#60635d; font:1.05rem/1.55 var(--serif); }
 
     .contact {
-      padding: 10vw 4vw 3vw;
+      padding: 9vw 4vw 4vw;
       display: grid;
       grid-template-columns: 1.05fr .95fr;
       gap: 8vw;
@@ -212,7 +230,7 @@
     }
     textarea { resize: vertical; min-height: 90px; }
     .submit {
-      margin-top: 1rem; min-width: 190px; padding: 1.05rem 1.4rem; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); cursor: pointer;
+      margin-top: 1rem; min-width: 190px; padding: 1.05rem 1.4rem; border: 1px solid var(--ink); border-radius:999px; background: var(--ink); color: var(--paper); cursor: pointer;
     }
     .submit:hover { background: transparent; color: var(--ink); }
     .form-note { min-height: 1.4rem; margin-top: 1rem; font: italic 1rem var(--serif); }
@@ -238,6 +256,10 @@
     .modal video { width: min(1120px, 94vw); max-height: 76vh; background: black; }
     .close-modal { position: absolute; top: 2rem; right: 2rem; border: 0; background: none; color: white; font-size: 2rem; cursor: pointer; }
 
+    .hero-copy > *, .hero-reel { animation:editorialReveal .9s cubic-bezier(.2,.8,.2,1) both; }
+    .hero-reel { animation-delay:.12s; }
+    @keyframes editorialReveal { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:none; } }
+
     @media (max-width: 820px) {
       .topbar { grid-template-columns: 1fr auto; min-height: 70px; }
       .menu { display: none; }
@@ -248,6 +270,8 @@
       .hero-intro { margin-left: 9%; }
       .hero-reel { min-height: 64vh; }
       .statement, .process, .contact { grid-template-columns: 1fr; }
+      .service-grid { grid-template-columns: 1fr; }
+      .service-card, .service-card + .service-card { min-height: 240px; padding: 1.5rem 0; border-right: 0; border-bottom: 1px solid rgba(243,239,230,.3); }
       .statement { padding: 22vw 6vw; }
       .film { grid-template-columns: 2rem 1fr auto; }
       .film-media { grid-column: 2 / -1; }
@@ -264,10 +288,10 @@
 <body>
   <header class="topbar">
     <nav class="menu" aria-label="Primary navigation">
-      <a href="#films">Films</a><a href="#approach">Approach</a>
+      <a href="gallery.html?theme=editorial">Gallery</a><a href="#approach">Approach</a><a href="services.html?theme=editorial">Services</a>
     </nav>
     <a class="wordmark" href="#top">Titan Carreon<small>Films</small></a>
-    <a class="inquire-link" href="#contact">Tell us your story</a>
+    <a class="inquire-link" href="contact.html?theme=editorial">Tell us your story</a>
   </header>
 
   <main id="top">
@@ -295,7 +319,7 @@
     </section>
 
     <section class="statement" id="approach">
-      <p class="eyebrow">Our point of view</p>
+      <div><p class="eyebrow">Our point of view</p><p class="about-note">Our fascination begins with the way light transforms a face and a fleeting moment. Titan leads a professional team with a shared vision for calm, elegant storytelling—guiding the flow and quietly solving what happens behind the scenes.</p></div>
       <blockquote>We capture the grand gestures, but live for the <em>quiet seconds</em> in between.</blockquote>
     </section>
 
@@ -307,9 +331,9 @@
       <div class="film-list">
         <article class="film">
           <span class="film-no">01</span>
-          <div class="film-media"><video muted loop playsinline preload="metadata"><source src="https://video.wixstatic.com/video/3c97d3_cbe184131520477aa07a40be45628b1b/1080p/mp4/file.mp4" type="video/mp4"></video></div>
+          <div class="film-media"><video data-preview-start="8" muted loop playsinline preload="metadata"><source src="https://video.wixstatic.com/video/3c97d3_cbe184131520477aa07a40be45628b1b/1080p/mp4/file.mp4" type="video/mp4"></video></div>
           <div class="film-info"><h3>Marose + Mark</h3><p>Wedding reel · Nostalgic cinema</p></div>
-          <button class="watch" type="button" data-video="https://video.wixstatic.com/video/3c97d3_cbe184131520477aa07a40be45628b1b/1080p/mp4/file.mp4" aria-label="Watch Marose and Mark">▶</button>
+          <button class="watch" type="button" data-video="https://video.wixstatic.com/video/3c97d3_cbe184131520477aa07a40be45628b1b/1080p/mp4/file.mp4" data-start="8" aria-label="Watch Marose and Mark">▶</button>
         </article>
         <article class="film">
           <span class="film-no">02</span>
@@ -320,16 +344,13 @@
       </div>
     </section>
 
-    <section class="process">
+    <section class="process" id="collections">
       <div>
-        <p class="eyebrow">The collections</p>
-        <h2>Choose the chapter.<br>Keep the feeling.</h2>
+        <p class="eyebrow">Services & availability</p>
+        <h2>Choose your coverage.<br>Reserve the date.</h2>
       </div>
-      <div class="steps">
-        <article class="step"><div><h3>Essential · 4 hours</h3><p>Clean, warm coverage for elopements, registry weddings, birthdays, debuts, and intimate events.</p></div></article>
-        <article class="step"><div><h3>Classic · 9 hours</h3><p>A refined blend of editorial portraits and candid emotion, capturing every essential chapter of the day.</p></div></article>
-        <article class="step"><div><h3>Heirloom · 12 hours</h3><p>Calm, intentional storytelling with soft light, refined composition, and the quiet moments that often go unnoticed.</p></div></article>
-      </div>
+      <div><p class="hero-intro" style="margin:0">Select photography, cinematography, combined coverage, or an extended cultural wedding collection. Live availability opens on Titan Carreon's secure booking page.</p></div>
+      <div class="service-explorer" data-service-explorer><p><a href="https://www.titancarreon.com/book-online">View all services and availability ↗</a></p></div>
     </section>
 
     <section class="contact" id="contact">
@@ -352,7 +373,7 @@
 
   <footer>
     <span><a href="index.html">← All concepts</a> · Concept 01</span>
-    <span class="demo-note"><a href="tel:+61417695935">+61 417 695 935</a> · <a href="https://www.instagram.com/titancarreonphotography">Instagram</a> · <a href="https://www.facebook.com/titancarreonphotography">Facebook</a> · <a href="https://www.tiktok.com/@titancarreonphotography?lang=en">TikTok</a></span>
+    <span class="demo-note"><a href="tel:+61417695935">+61 417 695 935</a> · <a href="https://www.instagram.com/titancarreonphotography">Instagram</a> · <a href="privacy-policy.html">Privacy & Terms</a></span>
     <a href="design-2-cinematic.html">View Concept 02 →</a>
   </footer>
 
@@ -361,6 +382,7 @@
     <video controls playsinline></video>
   </div>
 
+  <script src="booking-services.js"></script>
   <script>
     const heroVideo = document.querySelector('#heroVideo');
     const soundButton = document.querySelector('.sound-toggle');
@@ -378,12 +400,13 @@
       modalVideo.src = button.dataset.video;
       modal.classList.add('open');
       document.body.style.overflow = 'hidden';
-      modalVideo.play();
+      modalVideo.addEventListener('loadedmetadata', () => { modalVideo.currentTime = Number(button.dataset.start || 0); modalVideo.play(); }, { once:true });
     }));
     document.querySelector('.close-modal').addEventListener('click', closeModal);
     modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
     document.addEventListener('keydown', event => { if (event.key === 'Escape') closeModal(); });
 
+    document.querySelectorAll('[data-preview-start]').forEach(video => { const start=Number(video.dataset.previewStart); const seek=()=>{if(video.currentTime<start)video.currentTime=start;}; video.addEventListener('loadedmetadata',seek); video.addEventListener('timeupdate',()=>{if(video.currentTime<start-.3)video.currentTime=start;}); });
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {
       const video = entry.target;
       if (entry.isIntersecting) video.play().catch(() => {}); else video.pause();
