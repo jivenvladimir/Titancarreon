@@ -1,7 +1,7 @@
 (() => {
   const query = new URLSearchParams(location.search);
-  const themeFromPath = location.pathname.includes('design-2') ? 'cinematic' : location.pathname.includes('design-3') ? 'video' : 'editorial';
-  const activeTheme = ['editorial', 'cinematic', 'video'].includes(query.get('theme')) ? query.get('theme') : themeFromPath;
+  const themeFromPath = location.pathname.includes('design-2') ? 'cinematic' : location.pathname.includes('design-3') ? 'video' : location.pathname.includes('design-4') ? 'hybrid' : 'editorial';
+  const activeTheme = ['editorial', 'cinematic', 'video', 'hybrid'].includes(query.get('theme')) ? query.get('theme') : themeFromPath;
   const categories = [
     {
       label: 'Photography',

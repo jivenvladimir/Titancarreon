@@ -2,7 +2,8 @@
   const themes = {
     editorial: { home: 'design-1-editorial.html', label: 'Editorial concept' },
     cinematic: { home: 'design-2-cinematic.html', label: 'Cinematic concept' },
-    video: { home: 'design-3-video.html', label: 'Video concept' }
+    video: { home: 'design-3-video.html', label: 'Video concept' },
+    hybrid: { home: 'design-4-hybrid.html', label: 'Cinematic editorial concept' }
   };
   const pageParams = new URLSearchParams(location.search);
   const requestedTheme = pageParams.get('theme');

@@ -34,6 +34,19 @@
       ['.contact form .submit', 'up', 80],
       ['.contact-meta > *', 'up', 60]
     ],
+    'design-4-hybrid.html': [
+      ['.hybrid-intro > *', 'up', 120],
+      ['.section-head > *', 'up', 90],
+      ['.hybrid-film', 'group-media', 120],
+      ['.principles-head > *', 'up', 110],
+      ['.principle', 'up', 100],
+      ['.service-tab', 'up', 55],
+      ['.service-card', 'up', 100],
+      ['.hybrid-inquiry > *', 'up', 130],
+      ['.inquiry-form .field', 'up', 55],
+      ['.inquiry-form .submit', 'up', 70],
+      ['footer > *', 'up', 70]
+    ],
     'gallery.html': [
       ['.page-hero > *', 'up', 110],
       ['.section-title > *', 'up', 80],

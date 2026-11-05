@@ -22,11 +22,12 @@
     .intro { display:flex; justify-content:space-between; align-items:end; gap:4rem; margin-top:3rem; }
     .intro p { max-width:550px; margin:0; font:1.25rem/1.5 var(--serif); }
     .intro span, .eyebrow { font-size:.62rem; font-weight:800; letter-spacing:.18em; text-transform:uppercase; }
-    .concepts { padding:6vw 4vw 9vw; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.5vw; }
+    .concepts { padding:6vw 4vw 9vw; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5vw; }
     .concept { position:relative; min-height:68vh; overflow:hidden; background:#24231f; color:white; text-decoration:none; opacity:0; transform:translateY(45px); transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1); }
     .concept.in-view { opacity:1; transform:translateY(0); }
     .concept:nth-child(2) { transition-delay:.12s; }
     .concept:nth-child(3) { transition-delay:.24s; }
+    .concept:nth-child(4) { transition-delay:.36s; }
     .concept video { position:absolute; inset:0; filter:saturate(.72) brightness(.65); transition:transform .8s ease,filter .8s ease; }
     .concept::after { content:""; position:absolute; inset:0; border:1px solid rgba(255,255,255,.22); margin:.8rem; pointer-events:none; }
     .concept:hover video { transform:scale(1.035); filter:saturate(.9) brightness(.48); }
@@ -51,7 +52,7 @@
     <nav class="nav"><span class="logo">Titan Carreon Productions</span><span class="edition">Website direction study · 2026</span></nav>
     <div>
       <h1>Choose how your <em>stories move.</em></h1>
-      <div class="intro"><p>Three original directions built around your existing wedding films, services, and nostalgic storytelling style.</p><span>Select a concept below</span></div>
+      <div class="intro"><p>Four original directions built around your existing wedding films, services, and nostalgic storytelling style.</p><span>Select a concept below</span></div>
     </div>
   </header>
 
@@ -67,6 +68,10 @@
     <a class="concept" href="design-3-video.html">
       <video autoplay muted loop playsinline preload="metadata"><source src="https://video.wixstatic.com/video/a79c9c_31869f76e82847609412d8001538e74d/1080p/mp4/file.mp4" type="video/mp4"></video>
       <div class="concept-copy"><span class="concept-no">Concept 03 / Film only</span><div><h2>Moving <em>Stories</em></h2><p>Full-screen, video-only chapters with minimal type and immersive pacing.</p><span class="open">Open concept</span></div></div>
+    </a>
+    <a class="concept" href="design-4-hybrid.html">
+      <video autoplay muted loop playsinline preload="metadata"><source src="https://video.wixstatic.com/video/a79c9c_31869f76e82847609412d8001538e74d/1080p/mp4/file.mp4" type="video/mp4"></video>
+      <div class="concept-copy"><span class="concept-no">Concept 04 / Client direction</span><div><h2>Cinematic <em>Editorial</em></h2><p>Concept 03’s premium film language refined with Concept 01’s clean layout and mobile clarity.</p><span class="open">Open concept</span></div></div>
     </a>
   </main>
   <footer><span>© Titan Carreon Productions · <a href="privacy-policy.html">Privacy & Terms</a></span><span>Austral, NSW · Photography & cinematography</span></footer>
