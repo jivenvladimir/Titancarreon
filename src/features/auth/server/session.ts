@@ -9,7 +9,7 @@ export async function getCurrentUser(): Promise<AuthenticatedUser | null> {
   if (!sessionCookie) return null;
 
   try {
-    const token = await getFirebaseAdminAuth().verifySessionCookie(sessionCookie, true);
+    const token = await (await getFirebaseAdminAuth()).verifySessionCookie(sessionCookie, true);
     return { uid: token.uid, email: token.email || null, name: token.name || null };
   } catch {
     return null;
@@ -25,7 +25,7 @@ export async function requireUser(nextPath: string) {
 export async function getStudioMembership(userId: string): Promise<StudioMembership | null> {
   try {
     const id = `${FIREBASE_STUDIO_ID}_${userId}`;
-    const snapshot = await getFirebaseAdminDb().collection("studioMembers").doc(id).get();
+    const snapshot = await (await getFirebaseAdminDb()).collection("studioMembers").doc(id).get();
     if (!snapshot.exists) return null;
     return { id: snapshot.id, ...(snapshot.data() as Omit<StudioMembership, "id">) };
   } catch (error) {
@@ -43,7 +43,7 @@ export async function requireStudioRole(nextPath: string, allowedRoles: StudioRo
 
 export async function getClientForUser(userId: string) {
   try {
-    const snapshot = await getFirebaseAdminDb()
+    const snapshot = await (await getFirebaseAdminDb())
       .collection("clients")
       .where("studioId", "==", FIREBASE_STUDIO_ID)
       .where("userId", "==", userId)

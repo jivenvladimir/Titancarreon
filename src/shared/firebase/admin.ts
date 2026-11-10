@@ -1,7 +1,4 @@
-import { applicationDefault, cert, getApp, getApps, initializeApp, type App } from "firebase-admin/app";
-import { getAuth } from "firebase-admin/auth";
-import { getFirestore } from "firebase-admin/firestore";
-import { getStorage } from "firebase-admin/storage";
+import type { App } from "firebase-admin/app";
 import { isFirebaseAdminConfigured } from "@/shared/config/firebase";
 
 let adminApp: App | null = null;
@@ -13,9 +10,11 @@ export class FirebaseConfigurationError extends Error {
   }
 }
 
-function initializeAdminApp() {
+async function initializeAdminApp() {
   if (!isFirebaseAdminConfigured()) throw new FirebaseConfigurationError();
   if (adminApp) return adminApp;
+
+  const { applicationDefault, cert, getApp, getApps, initializeApp } = await import("firebase-admin/app");
   if (getApps().length) {
     adminApp = getApp();
     return adminApp;
@@ -31,14 +30,17 @@ function initializeAdminApp() {
   return adminApp;
 }
 
-export function getFirebaseAdminAuth() {
-  return getAuth(initializeAdminApp());
+export async function getFirebaseAdminAuth() {
+  const [{ getAuth }, app] = await Promise.all([import("firebase-admin/auth"), initializeAdminApp()]);
+  return getAuth(app);
 }
 
-export function getFirebaseAdminDb() {
-  return getFirestore(initializeAdminApp());
+export async function getFirebaseAdminDb() {
+  const [{ getFirestore }, app] = await Promise.all([import("firebase-admin/firestore"), initializeAdminApp()]);
+  return getFirestore(app);
 }
 
-export function getFirebaseAdminStorage() {
-  return getStorage(initializeAdminApp());
+export async function getFirebaseAdminStorage() {
+  const [{ getStorage }, app] = await Promise.all([import("firebase-admin/storage"), initializeAdminApp()]);
+  return getStorage(app);
 }

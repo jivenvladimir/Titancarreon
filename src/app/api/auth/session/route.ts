@@ -9,7 +9,7 @@ export async function POST(request: Request) {
   try {
     const { idToken } = await request.json() as { idToken?: string };
     if (!idToken) return Response.json({ error: "An ID token is required." }, { status: 400 });
-    const sessionCookie = await getFirebaseAdminAuth().createSessionCookie(idToken, { expiresIn: SESSION_DURATION_MS });
+    const sessionCookie = await (await getFirebaseAdminAuth()).createSessionCookie(idToken, { expiresIn: SESSION_DURATION_MS });
     (await cookies()).set(SESSION_COOKIE_NAME, sessionCookie, {
       maxAge: SESSION_DURATION_MS / 1000,
       httpOnly: true,

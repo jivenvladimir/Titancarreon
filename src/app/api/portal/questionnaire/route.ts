@@ -15,13 +15,14 @@ export async function PUT(request: Request) {
     const client = await getClientForUser(user.uid);
     if (!client) return Response.json({ error: "Client access required." }, { status: 403 });
     const input = schema.parse(await request.json());
-    const bookingSnapshot = await getFirebaseAdminDb().collection("bookings").where("studioId", "==", FIREBASE_STUDIO_ID).where("clientId", "==", client.id).limit(1).get();
+    const db = await getFirebaseAdminDb();
+    const bookingSnapshot = await db.collection("bookings").where("studioId", "==", FIREBASE_STUDIO_ID).where("clientId", "==", client.id).limit(1).get();
     if (bookingSnapshot.empty) return Response.json({ error: "Booking not found." }, { status: 404 });
     const bookingId = bookingSnapshot.docs[0].id;
     const complete = Object.values(input.answers).every((answer) => answer.trim().length > 0);
     if (input.submit && !complete) return Response.json({ error: "Complete every section before submitting." }, { status: 400 });
     const status = input.submit ? "submitted" : Object.values(input.answers).some((answer) => answer.trim()) ? "in_progress" : "not_started";
-    await getFirebaseAdminDb().collection("questionnaires").doc(bookingId).set({ studioId: FIREBASE_STUDIO_ID, clientId: client.id, bookingId, answers: input.answers, status, updatedAt: FieldValue.serverTimestamp(), submittedAt: input.submit ? FieldValue.serverTimestamp() : null }, { merge: true });
+    await db.collection("questionnaires").doc(bookingId).set({ studioId: FIREBASE_STUDIO_ID, clientId: client.id, bookingId, answers: input.answers, status, updatedAt: FieldValue.serverTimestamp(), submittedAt: input.submit ? FieldValue.serverTimestamp() : null }, { merge: true });
     return Response.json({ ok: true, status });
   } catch (error) {
     if (error instanceof z.ZodError) return Response.json({ error: "The questionnaire contains invalid values." }, { status: 400 });

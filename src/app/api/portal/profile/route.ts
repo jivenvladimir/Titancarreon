@@ -14,7 +14,7 @@ export async function PUT(request: Request) {
     const client = await getClientForUser(user.uid);
     if (!client) return Response.json({ error: "Client access required." }, { status: 403 });
     const input = schema.parse(await request.json());
-    await getFirebaseAdminDb().collection("clients").doc(client.id).update({ ...input, firstName: input.primaryName.split(/\s+/)[0], updatedAt: FieldValue.serverTimestamp() });
+    await (await getFirebaseAdminDb()).collection("clients").doc(client.id).update({ ...input, firstName: input.primaryName.split(/\s+/)[0], updatedAt: FieldValue.serverTimestamp() });
     return Response.json({ ok: true });
   } catch (error) {
     if (error instanceof z.ZodError) return Response.json({ error: "Please check the contact details." }, { status: 400 });

@@ -29,7 +29,7 @@ function isoDate(value: unknown) {
 }
 
 async function first<T extends { id: string }>(collection: string, field: string, value: string) {
-  const snapshot = await getFirebaseAdminDb()
+  const snapshot = await (await getFirebaseAdminDb())
     .collection(collection)
     .where("studioId", "==", FIREBASE_STUDIO_ID)
     .where(field, "==", value)
@@ -40,7 +40,7 @@ async function first<T extends { id: string }>(collection: string, field: string
 
 export async function getPortalData(nextPath = "/portal"): Promise<PortalData> {
   const { client: accessClient } = await requireClient(nextPath);
-  const db = getFirebaseAdminDb();
+  const db = await getFirebaseAdminDb();
   const clientSnapshot = await db.collection("clients").doc(accessClient.id).get();
   const client = record<ClientRecord>(clientSnapshot);
   if (!client) throw new Error("Client profile is missing.");
@@ -109,9 +109,9 @@ export async function getOwnedGalleryItem(itemId: string) {
   if (!user) return null;
   const client = await getClientForUser(user.uid);
   if (!client) return null;
-  const item = record<GalleryItemRecord>(await getFirebaseAdminDb().collection("galleryItems").doc(itemId).get());
+  const item = record<GalleryItemRecord>(await (await getFirebaseAdminDb()).collection("galleryItems").doc(itemId).get());
   if (!item || item.studioId !== FIREBASE_STUDIO_ID || item.clientId !== client.id) return null;
-  const gallery = record<GalleryRecord>(await getFirebaseAdminDb().collection("galleries").doc(item.galleryId).get());
+  const gallery = record<GalleryRecord>(await (await getFirebaseAdminDb()).collection("galleries").doc(item.galleryId).get());
   if (!gallery || gallery.status !== "published" || gallery.clientId !== client.id) return null;
   if (gallery.expiresAt && new Date(gallery.expiresAt).getTime() < Date.now()) return null;
   return { item, gallery };

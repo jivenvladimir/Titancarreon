@@ -18,7 +18,7 @@ const stages=[
 export async function POST(request:Request){
  if(!isSameOrigin(request))return Response.json({error:"Invalid request origin."},{status:403});
  if(!await authorized())return Response.json({error:"Studio access required."},{status:403});
- try{const body=await request.json() as Record<string,unknown>;const operation=clean(body.operation,40);const db=getFirebaseAdminDb();
+ try{const body=await request.json() as Record<string,unknown>;const operation=clean(body.operation,40);const db=await getFirebaseAdminDb();
   if(operation==="inquiryStatus"){const status=clean(body.status,20);if(!["new","contacted","qualified","closed"].includes(status))throw new Error("INVALID");await db.collection("inquiries").doc(clean(body.id,100)).update({status,updatedAt:FieldValue.serverTimestamp()});}
   else if(operation==="bookingDecision"){
    const id=clean(body.id,100),decision=clean(body.decision,20),requestRef=db.collection("bookingRequests").doc(id);if(!["approve","decline"].includes(decision))throw new Error("INVALID");

@@ -1,6 +1,7 @@
 import "server-only";
 import { FIREBASE_STUDIO_ID } from "@/shared/config/firebase";
 import { getFirebaseAdminDb } from "@/shared/firebase/admin";
+import { requireStudioRole } from "@/features/auth/server/session";
 
 function value(input: unknown): unknown {
   if (input && typeof input === "object" && "toDate" in input && typeof input.toDate === "function") return input.toDate().toISOString();
@@ -10,7 +11,8 @@ function value(input: unknown): unknown {
 }
 
 export async function getAdminData() {
-  const db = getFirebaseAdminDb();
+  await requireStudioRole("/admin", ["owner", "admin", "team"]);
+  const db = await getFirebaseAdminDb();
   const collections = ["inquiries", "bookingRequests", "clients", "clientInvites", "bookings", "projects", "payments", "galleries", "galleryItems", "availability"] as const;
   const snapshots = await Promise.all(collections.map((name) => db.collection(name).where("studioId", "==", FIREBASE_STUDIO_ID).get()));
   const result: Record<string, Record<string, unknown>[]> = {};

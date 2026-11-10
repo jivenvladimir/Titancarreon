@@ -11,7 +11,7 @@ export async function POST(request: Request) {
   try {
     const input = inquirySchema.parse(await request.json());
     const reference = `INQ-${new Date().getFullYear()}-${crypto.randomUUID().slice(0, 6).toUpperCase()}`;
-    const document = getFirebaseAdminDb().collection("inquiries").doc();
+    const document = (await getFirebaseAdminDb()).collection("inquiries").doc();
     await document.set({ ...input, studioId: FIREBASE_STUDIO_ID, reference, status: "new", source: "website", createdAt: FieldValue.serverTimestamp(), updatedAt: FieldValue.serverTimestamp() });
     return Response.json({ ok: true, id: document.id, reference }, { status: 201 });
   } catch (error) {

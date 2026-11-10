@@ -11,7 +11,7 @@ export async function POST(request: Request) {
   try {
     const input = schema.parse(await request.json());
     if (new Date(`${input.eventDate}T23:59:59`).getTime() < Date.now()) return Response.json({ error: "Choose a future event date." }, { status: 400 });
-    const db = getFirebaseAdminDb();
+    const db = await getFirebaseAdminDb();
     const availabilityRef = db.collection("availability").doc(`${FIREBASE_STUDIO_ID}_${input.eventDate}`);
     const requestRef = db.collection("bookingRequests").doc();
     const reference = `BR-${input.eventDate.replaceAll("-", "")}-${requestRef.id.slice(0, 5).toUpperCase()}`;

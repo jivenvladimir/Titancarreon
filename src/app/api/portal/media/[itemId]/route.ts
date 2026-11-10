@@ -7,7 +7,7 @@ export async function GET(_: Request, context: { params: Promise<{ itemId: strin
   if (!owned) return new Response("Not found", { status: 404 });
 
   if (owned.item.storagePath) {
-    const [signedUrl] = await getFirebaseAdminStorage().bucket().file(owned.item.storagePath).getSignedUrl({ action: "read", expires: Date.now() + 15 * 60 * 1000 });
+    const [signedUrl] = await (await getFirebaseAdminStorage()).bucket().file(owned.item.storagePath).getSignedUrl({ action: "read", expires: Date.now() + 15 * 60 * 1000 });
     return Response.redirect(signedUrl, 307);
   }
   if (owned.item.playbackUrl) return Response.redirect(owned.item.playbackUrl, 307);
