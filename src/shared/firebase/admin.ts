@@ -18,11 +18,12 @@ function normalizeEnvironmentValue(value: string | undefined) {
   return normalized;
 }
 
-function encodedServiceAccount() {
+function configuredServiceAccount() {
+  const rawJson = normalizeEnvironmentValue(process.env.FIREBASE_SERVICE_ACCOUNT_JSON);
   const encoded = normalizeEnvironmentValue(process.env.FIREBASE_SERVICE_ACCOUNT_BASE64);
-  if (!encoded) return null;
+  if (!rawJson && !encoded) return null;
   try {
-    return JSON.parse(Buffer.from(encoded, "base64").toString("utf8")) as {
+    return JSON.parse(rawJson || Buffer.from(encoded!, "base64").toString("utf8")) as {
       project_id?: string;
       client_email?: string;
       private_key?: string;
@@ -42,7 +43,7 @@ async function initializeAdminApp() {
     return adminApp;
   }
 
-  const serviceAccount = encodedServiceAccount();
+  const serviceAccount = configuredServiceAccount();
   const projectId = normalizeEnvironmentValue(serviceAccount?.project_id || process.env.FIREBASE_PROJECT_ID || process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID);
   const clientEmail = normalizeEnvironmentValue(serviceAccount?.client_email || process.env.FIREBASE_CLIENT_EMAIL);
   const privateKey = normalizeEnvironmentValue(serviceAccount?.private_key || process.env.FIREBASE_PRIVATE_KEY)?.replace(/\\n/g, "\n");

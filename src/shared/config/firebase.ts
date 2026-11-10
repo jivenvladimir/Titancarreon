@@ -17,7 +17,8 @@ export function isFirebaseClientConfigured() {
 
 export function isFirebaseAdminConfigured() {
   return Boolean(
-    process.env.FIREBASE_SERVICE_ACCOUNT_BASE64 ||
+    process.env.FIREBASE_SERVICE_ACCOUNT_JSON ||
+      process.env.FIREBASE_SERVICE_ACCOUNT_BASE64 ||
       process.env.FIREBASE_CONFIG ||
       process.env.GOOGLE_APPLICATION_CREDENTIALS ||
       process.env.FIRESTORE_EMULATOR_HOST ||
