@@ -14,13 +14,20 @@ function sessionErrorCategory(error: unknown) {
   return "token_rejected";
 }
 
+function credentialSource() {
+  if (process.env.FIREBASE_SERVICE_ACCOUNT_JSON) return "json";
+  if (process.env.FIREBASE_SERVICE_ACCOUNT_BASE64) return "base64";
+  if (process.env.FIREBASE_PROJECT_ID || process.env.FIREBASE_CLIENT_EMAIL || process.env.FIREBASE_PRIVATE_KEY) return "individual";
+  return "none";
+}
+
 function errorResponse(error: unknown, stage: "verification" | "signing") {
   const detected = sessionErrorCategory(error);
   const reason = stage === "signing" && detected === "token_rejected" ? "admin_credential_invalid" : detected;
   const configurationFailure = reason === "admin_configuration_missing" || reason === "admin_credential_invalid" || reason === "firebase_project_mismatch";
   console.error("Firebase session creation failed", { reason, stage });
   return Response.json(
-    { error: configurationFailure ? "Server authentication is not configured correctly." : "Invalid authentication token.", reason, stage },
+    { error: configurationFailure ? "Server authentication is not configured correctly." : "Invalid authentication token.", reason, stage, credentialSource: credentialSource() },
     { status: configurationFailure ? 503 : 401 },
   );
 }
