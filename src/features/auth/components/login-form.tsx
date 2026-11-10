@@ -36,12 +36,17 @@ export function LoginForm({ nextPath, developmentCredentials }: { nextPath: stri
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ idToken }),
       });
-      if (!response.ok) throw new Error("Unable to create a secure session.");
+      if (!response.ok) {
+        const payload = await response.json().catch(() => null) as { error?: string } | null;
+        throw new Error(payload?.error || "Unable to create a secure session.");
+      }
       await signOut(auth);
       window.location.assign(safeNextPath(nextPath));
     } catch (error) {
       const detail = error instanceof Error ? error.message : "Unable to sign in.";
-      setMessage(detail.includes("configuration") ? "Firebase login is not configured yet. Add the values from .env.example to continue." : "The email or password could not be verified.");
+      setMessage(detail.includes("Server authentication") || detail.includes("configuration")
+        ? "The secure portal login needs a server configuration update. Please contact the studio."
+        : "The email or password could not be verified.");
     } finally {
       setPending(false);
     }
