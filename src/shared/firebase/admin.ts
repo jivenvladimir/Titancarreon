@@ -10,6 +10,14 @@ export class FirebaseConfigurationError extends Error {
   }
 }
 
+function normalizeEnvironmentValue(value: string | undefined) {
+  const normalized = value?.trim();
+  if (!normalized) return undefined;
+  const quote = normalized[0];
+  if ((quote === '"' || quote === "'") && normalized.at(-1) === quote) return normalized.slice(1, -1);
+  return normalized;
+}
+
 async function initializeAdminApp() {
   if (!isFirebaseAdminConfigured()) throw new FirebaseConfigurationError();
   if (adminApp) return adminApp;
@@ -20,9 +28,9 @@ async function initializeAdminApp() {
     return adminApp;
   }
 
-  const projectId = process.env.FIREBASE_PROJECT_ID || process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
-  const clientEmail = process.env.FIREBASE_CLIENT_EMAIL;
-  const privateKey = process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, "\n");
+  const projectId = normalizeEnvironmentValue(process.env.FIREBASE_PROJECT_ID || process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID);
+  const clientEmail = normalizeEnvironmentValue(process.env.FIREBASE_CLIENT_EMAIL);
+  const privateKey = normalizeEnvironmentValue(process.env.FIREBASE_PRIVATE_KEY)?.replace(/\\n/g, "\n");
   const emulatorMode = Boolean(process.env.FIRESTORE_EMULATOR_HOST || process.env.FIREBASE_AUTH_EMULATOR_HOST);
   const credential = clientEmail && privateKey && projectId ? cert({ projectId, clientEmail, privateKey }) : emulatorMode ? undefined : applicationDefault();
 
