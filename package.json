@@ -2,6 +2,9 @@
   "name": "titan-carreon-productions",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "next dev",
     "emulators": "firebase emulators:start --project demo-titan-carreon --only auth,firestore,storage",
