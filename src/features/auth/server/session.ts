@@ -1,19 +1,15 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { FIREBASE_STUDIO_ID, SESSION_COOKIE_NAME } from "@/shared/config/firebase";
-import { FirebaseConfigurationError, getFirebaseAdminAuth, getFirebaseAdminDb } from "@/shared/firebase/admin";
+import { FirebaseConfigurationError, getFirebaseAdminDb } from "@/shared/firebase/admin";
 import type { AuthenticatedUser, StudioMembership, StudioRole } from "../domain/auth";
+import { verifySessionToken } from "./session-token";
 
 export async function getCurrentUser(): Promise<AuthenticatedUser | null> {
   const sessionCookie = (await cookies()).get(SESSION_COOKIE_NAME)?.value;
   if (!sessionCookie) return null;
 
-  try {
-    const token = await (await getFirebaseAdminAuth()).verifySessionCookie(sessionCookie, true);
-    return { uid: token.uid, email: token.email || null, name: token.name || null };
-  } catch {
-    return null;
-  }
+  return verifySessionToken(sessionCookie);
 }
 
 export async function requireUser(nextPath: string) {
