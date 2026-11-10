@@ -29,12 +29,14 @@ function signature(value: string) {
   return createHmac("sha256", signingSecret()).update(value).digest("base64url");
 }
 
-export function createSessionToken(user: AuthenticatedUser) {
+export function createSessionToken(user: AuthenticatedUser, firebaseExpiresAt: number) {
   const issuedAt = Math.floor(Date.now() / 1000);
+  const expiresAt = Math.min(firebaseExpiresAt, issuedAt + Math.floor(SESSION_DURATION_MS / 1000));
+  if (expiresAt <= issuedAt) throw new Error("The Firebase ID token has expired.");
   const payload: SessionPayload = {
     ...user,
     issuedAt,
-    expiresAt: issuedAt + Math.floor(SESSION_DURATION_MS / 1000),
+    expiresAt,
   };
   const encoded = Buffer.from(JSON.stringify(payload)).toString("base64url");
   const value = `v1.${encoded}`;
