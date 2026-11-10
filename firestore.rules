@@ -1,0 +1,11 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // All application data currently travels through authorized Next.js server
+    // services. Browser access stays closed until a feature has explicit rules.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

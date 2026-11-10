@@ -1,0 +1,3 @@
+import { NotificationList } from "@/features/portal/components/notification-list";
+import { getPortalData } from "@/features/portal/server/portal-service";
+export default async function NotificationsPage(){const data=await getPortalData("/portal/notifications");return <div className="portal-page"><header className="portal-page-head"><div><span className="portal-eyebrow">Inbox</span><h1>Updates</h1></div></header><section className="portal-panel"><div className="portal-panel-head"><div><span className="portal-eyebrow">Messages</span><h2>Studio updates</h2></div><span className="portal-status">{data.notifications.filter((item)=>!item.read).length} unread</span></div><NotificationList items={data.notifications}/></section></div>}

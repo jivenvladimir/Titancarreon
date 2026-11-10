@@ -1,0 +1,35 @@
+{
+  "name": "titan-carreon-productions",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "emulators": "firebase emulators:start --project demo-titan-carreon --only auth,firestore,storage",
+    "seed": "node scripts/seed-firebase.mjs",
+    "seed:production": "node scripts/seed-firebase.mjs --production",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "firebase": "11.10.0",
+    "firebase-admin": "14.5.0",
+    "next": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "firebase-tools": "^14.27.0",
+    "typescript": "latest"
+  },
+  "overrides": {
+    "@firebase/app": "0.13.2",
+    "@firebase/app-compat": "0.4.2",
+    "@firebase/database-compat": "2.0.11",
+    "@grpc/grpc-js": "1.13.6"
+  }
+}
