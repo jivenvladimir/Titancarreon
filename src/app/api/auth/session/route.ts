@@ -14,13 +14,36 @@ function sessionErrorCategory(error: unknown) {
   return "token_rejected";
 }
 
+function errorResponse(error: unknown, stage: "verification" | "signing") {
+  const detected = sessionErrorCategory(error);
+  const reason = stage === "signing" && detected === "token_rejected" ? "admin_credential_invalid" : detected;
+  const configurationFailure = reason === "admin_configuration_missing" || reason === "admin_credential_invalid" || reason === "firebase_project_mismatch";
+  console.error("Firebase session creation failed", { reason, stage });
+  return Response.json(
+    { error: configurationFailure ? "Server authentication is not configured correctly." : "Invalid authentication token.", reason, stage },
+    { status: configurationFailure ? 503 : 401 },
+  );
+}
+
 export async function POST(request: Request) {
   if (!isSameOrigin(request)) return Response.json({ error: "Invalid request origin." }, { status: 403 });
 
   try {
     const { idToken } = await request.json() as { idToken?: string };
     if (!idToken) return Response.json({ error: "An ID token is required." }, { status: 400 });
-    const sessionCookie = await (await getFirebaseAdminAuth()).createSessionCookie(idToken, { expiresIn: SESSION_DURATION_MS });
+    const adminAuth = await getFirebaseAdminAuth();
+    try {
+      await adminAuth.verifyIdToken(idToken, true);
+    } catch (error) {
+      return errorResponse(error, "verification");
+    }
+
+    let sessionCookie: string;
+    try {
+      sessionCookie = await adminAuth.createSessionCookie(idToken, { expiresIn: SESSION_DURATION_MS });
+    } catch (error) {
+      return errorResponse(error, "signing");
+    }
     (await cookies()).set(SESSION_COOKIE_NAME, sessionCookie, {
       maxAge: SESSION_DURATION_MS / 1000,
       httpOnly: true,
@@ -31,12 +54,6 @@ export async function POST(request: Request) {
     });
     return Response.json({ ok: true });
   } catch (error) {
-    const reason = sessionErrorCategory(error);
-    const configurationFailure = reason === "admin_configuration_missing" || reason === "admin_credential_invalid" || reason === "firebase_project_mismatch";
-    console.error("Firebase session creation failed", { reason });
-    return Response.json(
-      { error: configurationFailure ? "Server authentication is not configured correctly." : "Invalid authentication token.", reason },
-      { status: configurationFailure ? 503 : 401 },
-    );
+    return errorResponse(error, "signing");
   }
 }
