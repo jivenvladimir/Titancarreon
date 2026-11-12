@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ServiceExplorer } from "@/features/catalog/components/service-explorer";
 import { InquiryForm } from "@/features/inquiries/components/inquiry-form";
+import { AmbientVideo } from "./ambient-video";
 import { resetPageScroll } from "./route-scroll-reset";
 import { ScrollReveals } from "./scroll-reveals";
 
@@ -16,76 +17,10 @@ const PROPOSAL_POSTER = "/videos/web/proposal-drew-mimi.jpg";
 
 type ActiveFilm = { source: string; start: number; title: string } | null;
 
-function AmbientVideo({ source, className = "", start = 0, poster }: { source: string; className?: string; start?: number; poster?: string }) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    video.muted = true;
-    video.defaultMuted = true;
-    const seek = () => { if (start && video.currentTime < start) video.currentTime = start; };
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) void video.play().catch(() => undefined);
-      else video.pause();
-    }, { threshold: 0.2 });
-    video.addEventListener("loadedmetadata", seek);
-    video.addEventListener("timeupdate", seek);
-    observer.observe(video);
-    void video.play().catch(() => undefined);
-    return () => { observer.disconnect(); video.removeEventListener("loadedmetadata", seek); video.removeEventListener("timeupdate", seek); };
-  }, [start]);
-
-  return (
-    <video ref={videoRef} className={className} autoPlay muted loop playsInline preload={className.includes("hero-video") ? "auto" : "metadata"} poster={poster}>
-      <source src={source} type="video/mp4" />
-    </video>
-  );
-}
-
 export function ConceptFourHome() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [soundOn, setSoundOn] = useState(false);
-  const [autoplayBlocked, setAutoplayBlocked] = useState(false);
   const [activeFilm, setActiveFilm] = useState<ActiveFilm>(null);
-  const heroRef = useRef<HTMLVideoElement>(null);
   const playerRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    const video = heroRef.current;
-    if (!video) return;
-    video.muted = true;
-    video.defaultMuted = true;
-    const play = () => {
-      if (document.visibilityState !== "visible") return;
-      const attempt = video.play();
-      if (attempt) attempt.then(() => setAutoplayBlocked(false)).catch(() => setAutoplayBlocked(true));
-    };
-    const events: Array<keyof DocumentEventMap> = ["visibilitychange"];
-    video.addEventListener("loadedmetadata", play);
-    video.addEventListener("loadeddata", play);
-    video.addEventListener("canplay", play);
-    window.addEventListener("pageshow", play);
-    events.forEach((eventName) => document.addEventListener(eventName, play));
-    document.addEventListener("touchstart", play, { once: true, passive: true });
-    play();
-    requestAnimationFrame(play);
-    return () => {
-      video.removeEventListener("loadedmetadata", play);
-      video.removeEventListener("loadeddata", play);
-      video.removeEventListener("canplay", play);
-      window.removeEventListener("pageshow", play);
-      events.forEach((eventName) => document.removeEventListener(eventName, play));
-    };
-  }, []);
 
   useEffect(() => {
     document.body.classList.toggle("menu-open", menuOpen || Boolean(activeFilm));
@@ -116,19 +51,10 @@ export function ConceptFourHome() {
     closeMenu();
     requestAnimationFrame(resetPageScroll);
   };
-  const toggleSound = () => {
-    const next = !soundOn;
-    setSoundOn(next);
-    if (heroRef.current) {
-      heroRef.current.muted = !next;
-      void heroRef.current.play().catch(() => undefined);
-    }
-  };
-
   return (
     <>
       <ScrollReveals />
-      <header className={`nav ${scrolled ? "scrolled" : ""}`}>
+      <header className="nav scrolled">
         <button className="menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="mobileMenu" onClick={() => setMenuOpen((open) => !open)}>{menuOpen ? "Close" : "Menu"}</button>
         <Link className="brand" href="/" onClick={goHome}>Titan Carreon<small>Productions</small></Link>
         <nav className="desktop-nav" aria-label="Primary navigation"><Link href="/" onClick={goHome}>Home</Link><Link href="/films">Gallery</Link><Link href="/services">Services</Link><Link href="/about">About</Link><Link href="/portal">Client portal</Link></nav>
@@ -140,14 +66,18 @@ export function ConceptFourHome() {
         <small>Public website · Private client access</small>
       </nav>
 
-      <main id="top">
-        <section className="hero">
-          <video ref={heroRef} className="hero-video" autoPlay muted={!soundOn} loop playsInline preload="auto" poster={WEDDING_POSTER}><source src={WEDDING_VIDEO} type="video/mp4" /></video>
-          <div className="hero-inner"><span className="eyebrow">Cinematic editorial</span><h1>Cinematic at heart. <em>Clear by design.</em></h1><p className="hero-copy">A luxury wedding experience built around moving images, thoughtful storytelling, and a simple path from first impression to booking.</p><div className="hero-actions"><Link className="button" href="/films">Explore the films</Link><Link className="button secondary" href="/book">Check your date</Link></div></div>
-          <div className="hero-controls"><button className="video-control" type="button" aria-pressed={soundOn} onClick={toggleSound}>{soundOn ? "Sound on" : "Sound off"}</button>{autoplayBlocked ? <button className="video-control" type="button" onClick={() => { void heroRef.current?.play(); setAutoplayBlocked(false); }}>Play film</button> : null}</div>
-        </section>
+      <main className="public-site-home" id="top">
+        <header className="films-archive-hero home-archive-hero">
+          <AmbientVideo source={WEDDING_VIDEO} poster={WEDDING_POSTER} priority />
+          <div className="films-hero-copy">
+            <span className="eyebrow">Titan Carreon Productions · Sydney</span>
+            <h1>Stories made<br />to be <em>felt.</em></h1>
+            <p>Wedding films, milestone celebrations, and proposals—each preserved with honesty, atmosphere, and cinematic restraint.</p>
+          </div>
+          <aside className="archive-note"><span>Selected story</span><strong>Steve + Maggy</strong><small>Wedding film</small></aside>
+        </header>
 
-        <section className="hybrid-intro" id="approach"><div className="scroll-reveal"><span className="eyebrow">Our approach</span></div><div className="scroll-reveal" style={{ "--reveal-delay": "120ms" } as React.CSSProperties}><h2>Luxury without <em>the noise.</em></h2><div className="intro-copy"><p>We preserve the scale and atmosphere of cinema, then give every image enough room to breathe.</p><p>Every important action stays visible: explore real films, compare coverage, and send an inquiry without navigating through a maze of pages.</p></div></div></section>
+        <section className="hybrid-intro" id="approach"><div className="scroll-reveal"><span className="eyebrow">Austral, NSW · Available worldwide</span></div><div className="scroll-reveal" style={{ "--reveal-delay": "120ms" } as React.CSSProperties}><h1>Authentic, heartfelt<br />wedding films <em>&amp; photography.</em></h1><div className="intro-copy"><p>We preserve the atmosphere, movement, and quiet gestures that make every celebration personal.</p><p>Editorial composition meets an unobtrusive approach, so the day still feels entirely like yours.</p></div><div className="hero-actions"><Link className="button" href="/films">View portfolio</Link><Link className="button secondary" href="/about">About the studio</Link></div></div></section>
 
         <section className="work" id="work"><header className="section-head scroll-reveal"><div><span className="eyebrow">Selected stories</span><h2>Films made to be felt.</h2></div><p>Real celebrations from the Titan Carreon portfolio—weddings, milestone birthdays, and proposals—presented with one clear play action.</p></header><div className="film-grid">
           <article className="hybrid-film featured-film scroll-reveal"><div className="feature-media"><AmbientVideo source={WEDDING_VIDEO} poster={WEDDING_POSTER} /></div><div className="film-copy"><div><span className="eyebrow">Wedding · Cinematic editorial</span><h3>Steve + Maggy</h3><p>Architectural portraits, honest movement, and the quiet confidence of a city wedding told with cinematic restraint.</p></div><button className="play-film" type="button" onClick={() => setActiveFilm({ source: WEDDING_VIDEO, start: 0, title: "Steve and Maggy wedding" })} aria-label="Play Steve and Maggy wedding film">▶</button></div></article>
@@ -155,8 +85,8 @@ export function ConceptFourHome() {
           <article className="hybrid-film compact-film scroll-reveal" style={{ "--reveal-delay": "180ms" } as React.CSSProperties}><div className="feature-media"><AmbientVideo source={PROPOSAL_VIDEO} poster={PROPOSAL_POSTER} start={100} /></div><div className="film-copy"><div><span className="eyebrow">Proposal · Sydney story</span><h3>Drew + Mimi</h3><p>A city journey that builds toward one unrepeatable answer, captured without losing the surprise.</p></div><button className="play-film" type="button" onClick={() => setActiveFilm({ source: PROPOSAL_VIDEO, start: 0, title: "Drew and Mimi proposal" })} aria-label="Play Drew and Mimi proposal film">▶</button></div></article>
         </div></section>
 
-        <section className="principles"><div className="principles-head scroll-reveal"><div><span className="eyebrow">A cleaner experience</span><h2>Premium, <em>never complicated.</em></h2></div><p>The design reduces visual noise while preserving the emotional impact of full-screen film. Each section answers one visitor question and leads naturally to the next.</p></div><div className="principle-grid">
-          {[['01 · Watch','Video that simply works','Muted inline previews, clear sound controls, useful poster frames, and a tap fallback for restrictive mobile browsers.'],['02 · Explore','Navigation with purpose','Short labels, visible anchors, large touch targets, and an inquiry action that remains easy to reach.'],['03 · Inquire','One direct next step','Service choices lead into the same concise inquiry flow with the selected collection carried forward.']].map(([number,title,copy], index) => <article className="principle scroll-reveal" style={{ "--reveal-delay": `${index * 100}ms` } as React.CSSProperties} key={number}><span>{number}</span><h3>{title}</h3><p>{copy}</p></article>)}
+        <section className="principles"><div className="principles-head scroll-reveal"><div><span className="eyebrow">The experience</span><h2>Thoughtful, <em>from start to finish.</em></h2></div><p>A calm, considered process that gives you clear guidance while leaving space for the celebration to unfold naturally.</p></div><div className="principle-grid">
+          {[['01 · Plan','Begin with clarity','Share the date, venue, and the moments that matter most. We will shape the right coverage around your celebration.'],['02 · Capture','Stay present','Gentle direction when it helps, quiet observation when the moment already says everything.'],['03 · Relive','Keep it close','A carefully edited collection of films and photographs, delivered privately and made to last.']].map(([number,title,copy], index) => <article className="principle scroll-reveal" style={{ "--reveal-delay": `${index * 100}ms` } as React.CSSProperties} key={number}><span>{number}</span><h3>{title}</h3><p>{copy}</p></article>)}
         </div></section>
 
         <section className="hybrid-services" id="services"><header className="section-head scroll-reveal"><div><span className="eyebrow">Coverage</span><h2>Choose what fits the day.</h2></div><p>Compare photography, cinematography, combined coverage, and cultural wedding collections.</p></header><ServiceExplorer /></section>
