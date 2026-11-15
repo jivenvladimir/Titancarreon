@@ -1,5 +1,6 @@
 import { LoginForm } from "@/features/auth/components/login-form";
 import { getDevelopmentCredentials } from "@/features/auth/server/development-credentials";
+import { BrandLogo } from "@/features/marketing/components/brand-logo";
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
   const { next = "/portal" } = await searchParams;
@@ -8,7 +9,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
 
   return (
     <main className="auth-shell">
-      <a className="auth-brand" href="/">Titan Carreon<small>Productions</small></a>
+      <a className="auth-brand" href="/" aria-label="Titan Carreon Photography home"><BrandLogo /></a>
       <section>
         <span className="portal-eyebrow">{isAdmin ? "Studio administration" : "Private client access"}</span>
         <h1>{isAdmin ? "Studio sign in." : "Welcome back."}</h1>

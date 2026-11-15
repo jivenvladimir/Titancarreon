@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { BrandLogo } from "./brand-logo";
 import { resetPageScroll } from "./route-scroll-reset";
 import { ScrollReveals } from "./scroll-reveals";
 
@@ -23,7 +24,7 @@ export function MarketingPageShell({ children }: { children: React.ReactNode }) 
     <ScrollReveals />
     <header className="nav scrolled marketing-page-nav">
       <button className="menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="siteMenu" onClick={() => setMenuOpen((open) => !open)}>{menuOpen ? "Close" : "Menu"}</button>
-      <Link className="brand" href="/" onClick={goHome}>Titan Carreon<small>Productions</small></Link>
+      <Link className="brand" href="/" onClick={goHome} aria-label="Titan Carreon Photography home"><BrandLogo priority /></Link>
       <nav className="desktop-nav" aria-label="Primary navigation">{links.map(([label, href]) => <Link href={href} onClick={href === "/" ? goHome : undefined} key={href}>{label}</Link>)}</nav>
       <Link className="nav-cta" href="/contact">Inquire</Link>
     </header>

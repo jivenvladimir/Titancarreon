@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { BrandLogo } from "@/features/marketing/components/brand-logo";
 
 export const metadata: Metadata = { title: "Privacy" };
 
 export default function PrivacyPage() {
   return (
     <main className="legal-page">
-      <a className="legal-brand" href="/">Titan Carreon<small>Productions</small></a>
+      <a className="legal-brand" href="/" aria-label="Titan Carreon Photography home"><BrandLogo /></a>
       <section>
         <span className="eyebrow">Privacy</span>
         <h1>Your story stays yours.</h1>

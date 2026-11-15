@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { LogoutButton } from "@/features/auth/components/logout-button";
+import { BrandLogo } from "@/features/marketing/components/brand-logo";
 
 const links = [
   ["Overview", "/portal", "grid"],
@@ -48,7 +49,7 @@ export function PortalShell({ children, clientName, coupleName }: { children: Re
         </div>
       </header>
       <aside className={`portal-sidebar ${menuOpen ? "open" : ""}`}>
-        <a className="portal-brand" href="/"><span>TC</span><strong>Titan Carreon<small>Client portal</small></strong></a>
+        <a className="portal-brand" href="/" aria-label="Titan Carreon Photography home"><BrandLogo /><small>Client portal</small></a>
         <div className="portal-workspace"><p className="portal-couple">{coupleName}</p><small>Active</small></div>
         <nav aria-label="Client portal">
           {links.map(([label, href, icon]) => {

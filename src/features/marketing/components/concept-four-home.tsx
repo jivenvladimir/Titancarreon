@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ServiceExplorer } from "@/features/catalog/components/service-explorer";
 import { InquiryForm } from "@/features/inquiries/components/inquiry-form";
 import { AmbientVideo } from "./ambient-video";
+import { BrandLogo } from "./brand-logo";
 import { resetPageScroll } from "./route-scroll-reset";
 import { ScrollReveals } from "./scroll-reveals";
 
@@ -56,7 +57,7 @@ export function ConceptFourHome() {
       <ScrollReveals />
       <header className="nav scrolled">
         <button className="menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="mobileMenu" onClick={() => setMenuOpen((open) => !open)}>{menuOpen ? "Close" : "Menu"}</button>
-        <Link className="brand" href="/" onClick={goHome}>Titan Carreon<small>Productions</small></Link>
+        <Link className="brand" href="/" onClick={goHome} aria-label="Titan Carreon Photography home"><BrandLogo priority /></Link>
         <nav className="desktop-nav" aria-label="Primary navigation"><Link href="/" onClick={goHome}>Home</Link><Link href="/films">Gallery</Link><Link href="/services">Services</Link><Link href="/about">About</Link><Link href="/portal">Client portal</Link></nav>
         <Link className="nav-cta" href="/contact">Inquire</Link>
       </header>

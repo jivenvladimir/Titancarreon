@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LogoutButton } from "@/features/auth/components/logout-button";
+import { BrandLogo } from "@/features/marketing/components/brand-logo";
 
 const links = [
   ["Dashboard", "/admin"],
@@ -20,7 +21,7 @@ export function AdminShell({ children, name }: { children: React.ReactNode; name
 
   return <div className="admin-shell">
     <aside className="admin-sidebar">
-      <Link className="admin-brand" href="/"><b>TC</b><span>Titan Carreon<small>Studio system</small></span></Link>
+      <Link className="admin-brand" href="/" aria-label="Titan Carreon Photography home"><BrandLogo /><small>Studio system</small></Link>
       <p>Operations</p>
       <nav>{links.map(([label, href]) => {
         const active = href === "/admin" ? pathname === href : pathname.startsWith(href);

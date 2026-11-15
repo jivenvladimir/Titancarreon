@@ -29,8 +29,9 @@ video { display: block; }
   backdrop-filter: blur(12px); transition: background .35s ease, color .35s ease, border-color .35s ease;
 }
 .nav.scrolled { color: var(--ink); border-color: var(--line); background: rgba(244, 240, 232, .94); }
-.brand { font: 400 1rem/1 var(--serif); letter-spacing: .07em; text-decoration: none; }
-.brand small { display: block; margin-top: .36rem; font: 800 .43rem/1 var(--sans); letter-spacing: .28em; text-transform: uppercase; }
+.brand { display:flex; align-items:center; text-decoration:none; }
+.brand-logo-image { display:block; width:190px; height:auto; }
+.brand .brand-logo-image { width:172px; }
 .desktop-nav { display: flex; align-items: center; gap: 1.6rem; }
 .desktop-nav a, .nav-cta, .menu-toggle { font-size: .59rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; }
 .nav-cta { justify-self: end; padding: .8rem 1rem; border: 1px solid currentColor; }
@@ -151,8 +152,8 @@ footer { padding: 1.6rem 4vw 2.2rem; display: flex; justify-content: space-betwe
 .modal-close { position: absolute; top: 1.5rem; right: 2rem; border: 0; color: white; background: none; font-size: 2rem; cursor: pointer; }
 
 .legal-page { min-height: 100svh; padding: 2rem 7vw 8rem; background: var(--ivory); }
-.legal-brand { display: inline-block; margin-bottom: 8rem; font: 400 1rem/1 var(--serif); letter-spacing: .07em; text-decoration: none; }
-.legal-brand small { display: block; margin-top: .36rem; font: 800 .43rem/1 var(--sans); letter-spacing: .28em; text-transform: uppercase; }
+.legal-brand { display:inline-block; margin-bottom:8rem; text-decoration:none; }
+.legal-brand .brand-logo-image { width:250px; }
 .legal-page section { width: min(760px, 100%); margin: auto; }
 .legal-page h1 { margin: 1rem 0 3rem; font: 400 clamp(3.8rem, 8vw, 7rem)/.88 var(--serif); letter-spacing: -.06em; }
 .legal-page h2 { margin: 3rem 0 .75rem; font: 400 2rem/1 var(--serif); }
@@ -160,8 +161,8 @@ footer { padding: 1.6rem 4vw 2.2rem; display: flex; justify-content: space-betwe
 .legal-page .button { margin-top: 2rem; }
 
 .auth-shell { min-height: 100svh; display: grid; grid-template-columns: .75fr 1.25fr; padding: 2rem 7vw; color: var(--ivory); background: #171814; }
-.auth-brand { align-self: start; font: 400 1rem/1 var(--serif); letter-spacing: .07em; text-decoration: none; }
-.auth-brand small { display: block; margin-top: .36rem; font: 800 .43rem/1 var(--sans); letter-spacing: .28em; text-transform: uppercase; }
+.auth-brand { align-self:start; text-decoration:none; }
+.auth-brand .brand-logo-image { width:min(290px,100%); filter:invert(1); }
 .auth-shell > section { width: min(580px,100%); align-self: center; padding: 4rem 0; }
 .auth-shell h1 { margin: .8rem 0 1.2rem; font: 400 clamp(4rem,8vw,7.4rem)/.85 var(--serif); letter-spacing: -.065em; }
 .auth-shell > section > p { max-width: 470px; color: rgba(255,255,255,.62); font: 1.05rem/1.7 var(--serif); }
@@ -336,7 +337,8 @@ footer { padding: 1.6rem 4vw 2.2rem; display: flex; justify-content: space-betwe
   .nav, .nav.scrolled { height: 74px; grid-template-columns: auto 1fr auto; padding-left: max(1rem, env(safe-area-inset-left)); padding-right: max(1rem, env(safe-area-inset-right)); padding-top: env(safe-area-inset-top); color: var(--ink); border-color: var(--line); background: rgba(244, 240, 232, .96); }
   .desktop-nav { display: none; }
   .menu-toggle { display: block; }
-  .brand { justify-self: center; font-size: .83rem; }
+  .brand { justify-self:center; }
+  .brand .brand-logo-image { width:142px; }
   .nav-cta { padding: .7rem .75rem; font-size: .53rem; }
   .hero::after { inset: 90px 1rem max(1rem, env(safe-area-inset-bottom)); }
   .hero-inner { padding: 9rem 7vw calc(7rem + env(safe-area-inset-bottom)); }

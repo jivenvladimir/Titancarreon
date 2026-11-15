@@ -23,9 +23,10 @@
 }
 .admin-shell { background: linear-gradient(135deg, #eef2f7 0%, #f8fafc 58%, #eef2f7 100%); }
 .admin-sidebar { border-right-color: #1e293b; color: #e2e8f0; background: #0b1220; }
-.admin-brand { color: #fff; }
+.admin-brand { align-items:flex-start; flex-direction:column; gap:7px; color:#fff; }
 .admin-brand > b { color: #fff; background: #2563eb; box-shadow: 0 0 0 4px rgba(37, 99, 235, .15); }
 .admin-brand small { color: #7f8da3; }
+.admin-brand .brand-logo-image { width:174px; filter:invert(1); }
 .admin-sidebar > p { color: #64748b; }
 .admin-sidebar nav a { border: 1px solid transparent; color: #a8b3c5; }
 .admin-sidebar nav a:hover { border-color: #243148; color: #fff; background: #121d30; }
