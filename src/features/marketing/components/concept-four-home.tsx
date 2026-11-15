@@ -69,11 +69,6 @@ export function ConceptFourHome() {
       <main className="public-site-home" id="top">
         <header className="films-archive-hero home-archive-hero">
           <AmbientVideo source={WEDDING_VIDEO} poster={WEDDING_POSTER} priority />
-          <div className="films-hero-copy">
-            <span className="eyebrow">Titan Carreon Productions · Sydney</span>
-            <h1>Stories made<br />to be <em>felt.</em></h1>
-            <p>Wedding films, milestone celebrations, and proposals—each preserved with honesty, atmosphere, and cinematic restraint.</p>
-          </div>
           <aside className="archive-note"><span>Selected story</span><strong>Steve + Maggy</strong><small>Wedding film</small></aside>
         </header>
 
@@ -85,11 +80,7 @@ export function ConceptFourHome() {
           <article className="hybrid-film compact-film scroll-reveal" style={{ "--reveal-delay": "180ms" } as React.CSSProperties}><div className="feature-media"><AmbientVideo source={PROPOSAL_VIDEO} poster={PROPOSAL_POSTER} start={100} /></div><div className="film-copy"><div><span className="eyebrow">Proposal · Sydney story</span><h3>Drew + Mimi</h3><p>A city journey that builds toward one unrepeatable answer, captured without losing the surprise.</p></div><button className="play-film" type="button" onClick={() => setActiveFilm({ source: PROPOSAL_VIDEO, start: 0, title: "Drew and Mimi proposal" })} aria-label="Play Drew and Mimi proposal film">▶</button></div></article>
         </div></section>
 
-        <section className="principles"><div className="principles-head scroll-reveal"><div><span className="eyebrow">The experience</span><h2>Thoughtful, <em>from start to finish.</em></h2></div><p>A calm, considered process that gives you clear guidance while leaving space for the celebration to unfold naturally.</p></div><div className="principle-grid">
-          {[['01 · Plan','Begin with clarity','Share the date, venue, and the moments that matter most. We will shape the right coverage around your celebration.'],['02 · Capture','Stay present','Gentle direction when it helps, quiet observation when the moment already says everything.'],['03 · Relive','Keep it close','A carefully edited collection of films and photographs, delivered privately and made to last.']].map(([number,title,copy], index) => <article className="principle scroll-reveal" style={{ "--reveal-delay": `${index * 100}ms` } as React.CSSProperties} key={number}><span>{number}</span><h3>{title}</h3><p>{copy}</p></article>)}
-        </div></section>
-
-        <section className="hybrid-services" id="services"><header className="section-head scroll-reveal"><div><span className="eyebrow">Coverage</span><h2>Choose what fits the day.</h2></div><p>Compare photography, cinematography, combined coverage, and cultural wedding collections.</p></header><ServiceExplorer /></section>
+        <section className="hybrid-services" id="services"><header className="section-head scroll-reveal"><div><span className="eyebrow">Coverage</span><h2>Choose what fits the day.</h2></div><p>Compare photography, cinematography, combined coverage, and extended cultural wedding collections.</p></header><ServiceExplorer /></section>
 
         <section className="hybrid-inquiry" id="inquire"><div className="inquiry-copy scroll-reveal"><span className="eyebrow">Begin your story</span><h2>Tell us what <em>matters most.</em></h2><p>Share the date, venue, and the feeling you want to remember. Your inquiry is saved securely so our studio can follow it through from first reply to delivery.</p><div className="contact-details"><a href="/book">Check live availability</a><a href="mailto:info.titanfilms@gmail.com">info.titanfilms@gmail.com</a><a href="tel:+61417695935">+61 417 695 935</a><span>Austral, NSW · Available for travel</span></div></div><InquiryForm /></section>
       </main>

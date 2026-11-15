@@ -11,7 +11,7 @@ export default function ServicesPage() {
       <main className="marketing-page services-page">
         <header className="services-hero">
           <div><span className="eyebrow">Coverage + collections</span><h1>Built around<br /><em>your day.</em></h1><p>Clear collections, considered coverage, and room to tailor the details that matter.</p></div>
-          <aside aria-label="Available services"><span>01</span><strong>Photography</strong><span>02</span><strong>Cinematography</strong><span>03</span><strong>Photo + Film</strong><span>04</span><strong>Cultural Weddings</strong></aside>
+          <aside aria-label="Available services"><span>01</span><strong>Photography</strong><span>02</span><strong>Cinematography</strong><span>03</span><strong>Photo &amp; Cinematography</strong><span>04</span><strong>Extended Cultural Weddings</strong></aside>
         </header>
 
         <section className="services-manifesto scroll-reveal"><span className="eyebrow">How it works</span><p>Start with the kind of coverage you need. Compare the collections, then send the exact option into your inquiry.</p><small>Simple to explore.<br />Easy to customise.</small></section>

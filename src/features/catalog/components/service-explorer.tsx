@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { serviceCategories } from "../data/services";
 
@@ -34,11 +35,16 @@ export function ServiceExplorer() {
           });
 
           return (
-            <article className="service-card scroll-reveal" style={{ "--reveal-delay": `${index * 100}ms` } as React.CSSProperties} key={service.name}>
-              <div className="service-meta"><span>{service.duration}</span><span>{service.price}</span></div>
-              <h3>{service.name}</h3>
-              <p>{service.description}</p>
-              <a className="book-link" href={`/contact?${params.toString()}`}>Inquire about this collection →</a>
+            <article className="service-card service-card-enter" style={{ "--reveal-delay": `${index * 100}ms` } as React.CSSProperties} key={`${activeCategory.label}-${service.name}`}>
+              <div className="service-card-image">
+                <Image src={service.image} alt={service.imageAlt} fill sizes="(max-width: 820px) 86vw, 30vw" />
+              </div>
+              <div className="service-card-body">
+                <h3>{service.name}</h3>
+                <p>{service.description}</p>
+                <div className="service-meta"><span>{service.duration}</span><strong>{service.price}</strong></div>
+                <a className="book-link" href={`/contact?${params.toString()}`}>Inquire about this collection →</a>
+              </div>
             </article>
           );
         })}
