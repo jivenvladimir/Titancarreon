@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { LogoutButton } from "@/features/auth/components/logout-button";
 import { BrandLogo } from "@/features/marketing/components/brand-logo";
+import { PortalLiveRefresh } from "./portal-live-refresh";
 
 const links = [
   ["Overview", "/portal", "grid"],
@@ -32,7 +33,7 @@ function PortalIcon({ name }: { name: string }) {
   return <svg className="portal-nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>;
 }
 
-export function PortalShell({ children, clientName, coupleName }: { children: React.ReactNode; clientName: string; coupleName: string }) {
+export function PortalShell({ children, clientId, clientName, coupleName, badges }: { children: React.ReactNode; clientId: string; clientName: string; coupleName: string; badges: Record<string, number> }) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const currentLabel = links.find(([, href]) => href === "/portal" ? pathname === href : pathname.startsWith(href))?.[0] || "Portal";
@@ -40,6 +41,7 @@ export function PortalShell({ children, clientName, coupleName }: { children: Re
 
   return (
     <div className="portal-shell">
+      <PortalLiveRefresh clientId={clientId} />
       <header className="portal-topbar">
         <button className="portal-menu-button" type="button" aria-expanded={menuOpen} aria-label={menuOpen ? "Close navigation" : "Open navigation"} onClick={() => setMenuOpen((open) => !open)}><span /><span /><span /></button>
         <div className="portal-breadcrumb"><strong>{currentLabel}</strong></div>
@@ -54,7 +56,8 @@ export function PortalShell({ children, clientName, coupleName }: { children: Re
         <nav aria-label="Client portal">
           {links.map(([label, href, icon]) => {
             const active = href === "/portal" ? pathname === href : pathname.startsWith(href);
-            return <a className={active ? "active" : ""} href={href} key={href} onClick={() => setMenuOpen(false)}><PortalIcon name={icon}/><span>{label}</span></a>;
+            const count = badges[href] || 0;
+            return <a className={active ? "active" : ""} href={href} key={href} onClick={() => setMenuOpen(false)}><PortalIcon name={icon}/><span>{label}</span>{count ? <strong className="portal-nav-badge" aria-label={`${count} items need attention`}>{count > 99 ? "99+" : count}</strong> : null}</a>;
           })}
         </nav>
         <div className="portal-sidebar-footer"><a href="/">← Website</a><LogoutButton /></div>

@@ -60,7 +60,36 @@ export type PaymentRecord = {
   dueDate: string;
   paidAt: string | null;
   status: PaymentStatus;
-  checkoutUrl: string | null;
+  transferReference?: string;
+  invoiceNumber?: string;
+};
+
+export type PaymentMethodRecord = {
+  id: string;
+  studioId: string;
+  name: string;
+  type: "bank_transfer" | "payid" | "paypal" | "cash" | "other";
+  details: Array<{ label: string; value: string }>;
+  instructions: string;
+  active: boolean;
+  sortOrder: number;
+};
+
+export type PaymentProofRecord = {
+  id: string;
+  studioId: string;
+  clientId: string;
+  bookingId: string;
+  paymentId: string;
+  storagePath: string;
+  fileName: string;
+  contentType: string;
+  size: number;
+  note: string;
+  status: "submitted" | "approved" | "rejected";
+  submittedAt: string | null;
+  reviewedAt: string | null;
+  rejectionReason: string | null;
 };
 
 export type QuestionnaireAnswers = {
@@ -122,6 +151,8 @@ export type PortalData = {
   booking: BookingRecord;
   project: ProjectRecord;
   payments: PaymentRecord[];
+  paymentMethods: PaymentMethodRecord[];
+  paymentProofs: PaymentProofRecord[];
   questionnaire: QuestionnaireRecord;
   gallery: GalleryRecord | null;
   galleryItems: GalleryItemRecord[];

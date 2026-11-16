@@ -1,4 +1,5 @@
 export const FIREBASE_STUDIO_ID = process.env.FIREBASE_STUDIO_ID || "titan-carreon-productions";
+export const FIREBASE_PUBLIC_STUDIO_ID = process.env.NEXT_PUBLIC_FIREBASE_STUDIO_ID || "titan-carreon-productions";
 export const SESSION_COOKIE_NAME = "__session";
 export const SESSION_DURATION_MS = 5 * 24 * 60 * 60 * 1000;
 

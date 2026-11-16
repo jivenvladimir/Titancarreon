@@ -1,0 +1,8 @@
+[
+  {
+    "origin": ["http://127.0.0.1:4173", "https://titancarreon.vercel.app", "https://www.titancarreon.com", "https://titancarreonfilms.com", "https://www.titancarreonfilms.com"],
+    "method": ["PUT"],
+    "responseHeader": ["Content-Type", "x-goog-content-length-range"],
+    "maxAgeSeconds": 3600
+  }
+]

@@ -47,7 +47,7 @@ export async function getClientForUser(userId: string) {
       .get();
     if (snapshot.empty) return null;
     const document = snapshot.docs[0];
-    return { id: document.id, ...(document.data() as { firstName?: string; primaryName?: string; partnerName?: string; email?: string; phone?: string }) };
+    return { id: document.id, ...(document.data() as { firstName?: string; primaryName?: string; partnerName?: string; email?: string; phone?: string; notificationPreference?: "email" | "portal" | "email_and_portal" }) };
   } catch (error) {
     if (error instanceof FirebaseConfigurationError) return null;
     throw error;

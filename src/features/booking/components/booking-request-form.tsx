@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { serviceCategories } from "@/features/catalog/data/services";
 
 export function BookingRequestForm() {
   const [dateStatus, setDateStatus] = useState("");
@@ -36,7 +37,7 @@ export function BookingRequestForm() {
     <div className="booking-grid"><div className="booking-field"><label htmlFor="primaryName">Your name</label><input id="primaryName" name="primaryName" required /></div><div className="booking-field"><label htmlFor="partnerName">Partner&apos;s name</label><input id="partnerName" name="partnerName" required /></div></div>
     <div className="booking-grid"><div className="booking-field"><label htmlFor="email">Email</label><input id="email" name="email" type="email" required /></div><div className="booking-field"><label htmlFor="phone">Phone</label><input id="phone" name="phone" type="tel" required /></div></div>
     <div className="booking-grid"><div className="booking-field"><label htmlFor="venue">Venue</label><input id="venue" name="venue" required /></div><div className="booking-field"><label htmlFor="location">Location</label><input id="location" name="location" required /></div></div>
-    <div className="booking-grid"><div className="booking-field"><label htmlFor="packageName">Collection</label><select id="packageName" name="packageName" defaultValue="Heirloom — Photo & Cinematography"><optgroup label="Photography"><option>Essential — Photography</option><option>Classic — Photography</option><option>Heirloom — Photography</option></optgroup><optgroup label="Cinematography"><option>Essential — Cinematography</option><option>Classic — Cinematography</option><option>Heirloom — Cinematography</option></optgroup><optgroup label="Photo & Cinematography"><option>Essential — Photo & Cinematography</option><option>Classic — Photo & Cinematography</option><option>Heirloom — Photo & Cinematography</option></optgroup><optgroup label="Extended Cultural Weddings"><option>Heirloom + SDE</option><option>Legacy Collection</option><option>Dynasty Collection</option></optgroup><option>Custom collection</option></select></div><div className="booking-field"><label htmlFor="coverage">Coverage</label><select id="coverage" name="coverage" defaultValue="10 hours"><option>4 hours</option><option>5 hours</option><option>8 hours</option><option>9 hours</option><option>10 hours</option><option>12 hours</option><option>Multi-day</option></select></div></div>
+    <div className="booking-field"><label htmlFor="packageCode">Collection</label><select id="packageCode" name="packageCode" defaultValue="photo-cinema-heirloom">{serviceCategories.map((category) => <optgroup label={category.label} key={category.label}>{category.services.map((service) => <option value={service.code} key={service.code}>{service.name} · {service.duration} · {service.price}</option>)}</optgroup>)}</select></div>
     <div className="booking-field"><label htmlFor="message">Anything we should know?</label><textarea id="message" name="message" /></div>
     <button className="submit" type="submit" disabled={!available}>Request this date →</button><p className="booking-submit-status" role="status">{status}</p>
   </form>;

@@ -3,6 +3,7 @@ import "server-only";
 import { FIREBASE_STUDIO_ID } from "@/shared/config/firebase";
 import { getFirebaseAdminDb } from "@/shared/firebase/admin";
 import { getClientForUser, getCurrentUser, requireClient } from "@/features/auth/server/session";
+import { projectProgressForStage } from "@/shared/domain/project-workflow";
 import type {
   BookingRecord,
   ClientRecord,
@@ -10,15 +11,24 @@ import type {
   GalleryItemRecord,
   GalleryRecord,
   PaymentRecord,
+  PaymentMethodRecord,
+  PaymentProofRecord,
   NotificationRecord,
   PortalData,
   ProjectRecord,
   QuestionnaireRecord,
 } from "../domain/models";
 
+function serializable(value: unknown): unknown {
+  if (value && typeof value === "object" && "toDate" in value && typeof value.toDate === "function") return value.toDate().toISOString();
+  if (Array.isArray(value)) return value.map(serializable);
+  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([key, entry]) => [key, serializable(entry)]));
+  return value;
+}
+
 function record<T extends { id: string }>(snapshot: FirebaseFirestore.DocumentSnapshot) {
   if (!snapshot.exists) return null;
-  return { id: snapshot.id, ...snapshot.data() } as T;
+  return serializable({ id: snapshot.id, ...snapshot.data() }) as T;
 }
 
 function isoDate(value: unknown) {
@@ -35,7 +45,7 @@ async function first<T extends { id: string }>(collection: string, field: string
     .where(field, "==", value)
     .limit(1)
     .get();
-  return snapshot.empty ? null : ({ id: snapshot.docs[0].id, ...snapshot.docs[0].data() } as T);
+  return snapshot.empty ? null : (serializable({ id: snapshot.docs[0].id, ...snapshot.docs[0].data() }) as T);
 }
 
 export async function getPortalData(nextPath = "/portal"): Promise<PortalData> {
@@ -48,9 +58,11 @@ export async function getPortalData(nextPath = "/portal"): Promise<PortalData> {
   const booking = await first<BookingRecord>("bookings", "clientId", client.id);
   if (!booking) throw new Error("No booking is connected to this client.");
 
-  const [project, paymentSnapshot, questionnaire, gallery, contract, notificationSnapshot] = await Promise.all([
+  const [project, paymentSnapshot, paymentMethodSnapshot, paymentProofSnapshot, questionnaire, gallery, contract, notificationSnapshot] = await Promise.all([
     first<ProjectRecord>("projects", "bookingId", booking.id),
     db.collection("payments").where("studioId", "==", FIREBASE_STUDIO_ID).where("bookingId", "==", booking.id).get(),
+    db.collection("paymentMethods").where("studioId", "==", FIREBASE_STUDIO_ID).get(),
+    db.collection("paymentProofs").where("clientId", "==", client.id).get(),
     first<QuestionnaireRecord>("questionnaires", "bookingId", booking.id),
     first<GalleryRecord>("galleries", "clientId", client.id),
     first<ContractRecord>("contracts", "bookingId", booking.id),
@@ -59,8 +71,15 @@ export async function getPortalData(nextPath = "/portal"): Promise<PortalData> {
   if (!project) throw new Error("No project is connected to this booking.");
 
   const payments = paymentSnapshot.docs
-    .map((document) => ({ id: document.id, ...document.data() }) as PaymentRecord)
+    .map((document) => serializable({ id: document.id, ...document.data() }) as PaymentRecord)
     .sort((a, b) => a.dueDate.localeCompare(b.dueDate));
+  const paymentMethods = paymentMethodSnapshot.docs
+    .map((document) => serializable({ id: document.id, ...document.data() }) as PaymentMethodRecord)
+    .filter((method) => method.active)
+    .sort((a, b) => a.sortOrder - b.sortOrder);
+  const paymentProofs = paymentProofSnapshot.docs
+    .filter(document => document.data().studioId === FIREBASE_STUDIO_ID)
+    .map((document) => serializable({ id: document.id, ...document.data() }) as PaymentProofRecord);
 
   let galleryItems: GalleryItemRecord[] = [];
   if (gallery?.status === "published") {
@@ -70,7 +89,7 @@ export async function getPortalData(nextPath = "/portal"): Promise<PortalData> {
       .where("galleryId", "==", gallery.id)
       .get();
     galleryItems = galleryItemSnapshot.docs
-      .map((document) => ({ id: document.id, ...document.data() }) as GalleryItemRecord)
+      .map((document) => serializable({ id: document.id, ...document.data() }) as GalleryItemRecord)
       .sort((a, b) => a.sortOrder - b.sortOrder);
   }
 
@@ -80,13 +99,15 @@ export async function getPortalData(nextPath = "/portal"): Promise<PortalData> {
     submittedAt: isoDate(questionnaire.submittedAt),
   } : null;
 
-  const notifications = notificationSnapshot.docs.map((document) => ({ id: document.id, ...document.data(), createdAt: isoDate(document.data().createdAt) } as NotificationRecord)).sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+  const notifications = notificationSnapshot.docs.map((document) => serializable({ id: document.id, ...document.data() }) as NotificationRecord).sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
 
   return {
     client,
     booking,
-    project,
+    project: { ...project, progress: projectProgressForStage(project.currentStage) },
     payments,
+    paymentMethods,
+    paymentProofs,
     questionnaire: normalizedQuestionnaire || {
       id: booking.id,
       studioId: FIREBASE_STUDIO_ID,
@@ -115,4 +136,22 @@ export async function getOwnedGalleryItem(itemId: string) {
   if (!gallery || gallery.status !== "published" || gallery.clientId !== client.id) return null;
   if (gallery.expiresAt && new Date(gallery.expiresAt).getTime() < Date.now()) return null;
   return { item, gallery };
+}
+
+export async function getPortalNavigationBadges(clientId: string) {
+  const db = await getFirebaseAdminDb();
+  const [contractSnapshot, questionnaireSnapshot, paymentSnapshot, notificationSnapshot] = await Promise.all([
+    db.collection("contracts").where("clientId", "==", clientId).get(),
+    db.collection("questionnaires").where("clientId", "==", clientId).get(),
+    db.collection("payments").where("clientId", "==", clientId).get(),
+    db.collection("notifications").where("clientId", "==", clientId).get(),
+  ]);
+  const owned = (document: FirebaseFirestore.QueryDocumentSnapshot) => document.data().studioId === FIREBASE_STUDIO_ID;
+
+  return {
+    "/portal/contract": contractSnapshot.docs.filter(document => owned(document) && document.data().status === "awaiting_signature").length,
+    "/portal/questionnaire": questionnaireSnapshot.docs.filter(document => owned(document) && document.data().status !== "submitted").length,
+    "/portal/payments": paymentSnapshot.docs.filter(document => owned(document) && ["due", "overdue"].includes(String(document.data().status))).length,
+    "/portal/notifications": notificationSnapshot.docs.filter(document => owned(document) && !document.data().read).length,
+  };
 }

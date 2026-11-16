@@ -1,0 +1,12 @@
+import { notFound } from "next/navigation";
+import { AdminRecordDetail } from "@/features/admin/components/admin-record-detail";
+import { ProjectWorkspace } from "@/features/admin/components/project-workspace";
+import { getAdminData } from "@/features/admin/server/admin-service";
+
+export default async function ProjectDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params, data = await getAdminData(), project = data.projects.find((item) => item.id === id);
+  if (!project) notFound();
+  const client = data.clients.find((item) => item.id === project.clientId) || null, booking = data.bookings.find((item) => item.id === project.bookingId) || null, payments = data.payments.filter((item) => item.bookingId === project.bookingId), gallery = data.galleries.find((item) => item.projectId === id) || null, contract = data.contracts.find((item) => item.bookingId === project.bookingId) || null, questionnaire = data.questionnaires.find((item) => item.bookingId === project.bookingId) || null, galleryItems = gallery ? data.galleryItems.filter((item) => item.galleryId === gallery.id) : [], notifications = data.notifications.filter((item) => item.clientId === project.clientId), deliveries = data.emailDeliveries.filter((item) => item.clientId === project.clientId);
+  const outstanding = payments.filter((item) => item.status !== "paid").reduce((sum, item) => sum + Number(item.amount || 0), 0);
+  return <AdminRecordDetail eyebrow={String(booking?.reference || "Production")} title={client ? `${String(client.primaryName)} & ${String(client.partnerName || "")}` : "Client project"} status={String(project.currentStage || "Planning")} backHref="/admin/projects" backLabel="Projects" details={[{ label: "Progress", value: `${Number(project.progress) || 0}%` }, { label: "Event date", value: String(booking?.eventDate || "—") }, { label: "Venue", value: String(booking?.venue || "—") }, { label: "Collection", value: String(booking?.packageName || "—") }, { label: "Latest update", value: String(project.latestUpdate || "—") }, { label: "Outstanding", value: new Intl.NumberFormat("en-AU", { style: "currency", currency: "AUD" }).format(outstanding) }]}><ProjectWorkspace project={project} client={client} booking={booking} contract={contract} questionnaire={questionnaire} payments={payments} gallery={gallery} galleryItems={galleryItems} notifications={notifications} deliveries={deliveries} /></AdminRecordDetail>;
+}

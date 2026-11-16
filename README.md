@@ -44,16 +44,30 @@ npm run build
 - One-time client activation and secure email/password access
 - Privacy page and redirects from legacy public URLs
 - Firebase email/password authentication with secure HTTP-only session cookies
-- Firestore-backed client, booking, project status, payment, questionnaire, contract, notification, gallery, and profile data
+- Firestore-backed client, booking, project status, payment, invoice, questionnaire, contract, notification, gallery, and profile data
 - Persisted questionnaire and profile updates
 - Authenticated private media endpoint with short-lived Firebase Storage URLs
-- Admin inquiry states, project updates, availability controls, payment status/checkout links, and gallery publishing
+- Admin inquiry states, project updates, availability controls, manual bank-transfer confirmation, and gallery publishing
 - Flat top-level Firestore collections; no subcollections
 
-Email delivery, payment checkout creation, and video transcoding are provider adapters: the product workflows and data fields are complete, but vendor credentials/webhooks are intentionally connected only during production Firebase setup.
+Email delivery and video transcoding are provider adapters. Payments currently use direct bank transfer and are confirmed manually by the studio.
 
 ## Portal data model
 
-The platform uses flat collections including `inquiries`, `bookingRequests`, `availability`, `clients`, `clientInvites`, `bookings`, `projects`, `payments`, `questionnaires`, `contracts`, `notifications`, `galleries`, and `galleryItems`. Every record carries `studioId` plus the relevant `clientId`, `bookingId`, `projectId`, or `galleryId`. Browser access to Firestore and Storage is denied; authenticated Next.js server routes validate ownership or studio role before reading or writing data.
+The platform uses flat collections including `inquiries`, `bookingRequests`, `availability`, `clients`, `clientInvites`, `bookings`, `projects`, `payments`, `paymentMethods`, `questionnaires`, `contracts`, `notifications`, `emailDeliveries`, `galleries`, and `galleryItems`. Every record carries `studioId` plus the relevant `clientId`, `bookingId`, `projectId`, or `galleryId`. Browser access to Firestore and Storage is denied; authenticated Next.js server routes validate ownership or studio role before reading or writing data.
+
+## Production services
+
+Set the Firebase values plus `NEXT_PUBLIC_APP_URL`, `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, and a strong `CRON_SECRET` in the production environment. Payment options are managed in `/admin/payments`, saved to the flat `paymentMethods` Firestore collection, and shown only inside authenticated client portals when active.
+
+Vercel calls `/api/cron/payment-reminders` daily at 22:00 UTC. The secured job creates due-date or overdue portal notifications and sends email reminders 14, 7, 3, and 0 days before a payment, then 1, 7, and 14 days after. Every attempt is recorded in `emailDeliveries` so repeated scheduler calls do not duplicate messages. Each instalment also has a protected printable invoice under `/portal/invoices/[paymentId]`.
+
+Private delivery files upload directly to Firebase Storage through short-lived signed URLs. Apply the supplied CORS policy to the production bucket after replacing its domain list if needed:
+
+```bash
+gcloud storage buckets update gs://YOUR_BUCKET --cors-file=firebase-storage-cors.json
+```
+
+Firebase Storage browser rules remain denied; client downloads are authorized by the server and use short-lived signed URLs.
 
 The original static HTML concepts remain in the repository as design references during migration.

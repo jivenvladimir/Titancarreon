@@ -2,8 +2,33 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    // All application data currently travels through authorized Next.js server
-    // services. Browser access stays closed until a feature has explicit rules.
+    function isActiveStudioMember(studioId) {
+      return request.auth != null
+        && request.auth.token.studioId == studioId
+        && request.auth.token.studioRole in ['owner', 'admin', 'team'];
+    }
+
+    function isRecordClient(clientId) {
+      return request.auth != null && request.auth.token.clientId == clientId;
+    }
+
+    // Admin screens receive live, read-only updates. All mutations continue to
+    // travel through the authorized Next.js operations route.
+    match /{collectionName}/{documentId} {
+      allow read: if collectionName in [
+        'inquiries', 'bookingRequests', 'clients', 'clientInvites', 'bookings',
+        'projects', 'payments', 'paymentMethods', 'paymentProofs', 'questionnaires', 'contracts',
+        'notifications', 'emailDeliveries', 'galleries', 'galleryItems', 'availability'
+      ] && (
+        isActiveStudioMember(resource.data.studioId)
+        || (
+          collectionName in ['bookings', 'projects', 'payments', 'paymentProofs', 'questionnaires', 'contracts', 'notifications', 'galleries', 'galleryItems']
+          && isRecordClient(resource.data.clientId)
+        )
+      );
+      allow write: if false;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

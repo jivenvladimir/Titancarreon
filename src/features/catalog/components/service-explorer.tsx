@@ -29,6 +29,7 @@ export function ServiceExplorer() {
         {activeCategory.services.map((service, index) => {
           const params = new URLSearchParams({
             service: activeCategory.label,
+            code: service.code,
             package: service.name,
             duration: service.duration,
             amount: service.price,
