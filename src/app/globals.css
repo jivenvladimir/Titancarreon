@@ -569,6 +569,10 @@ footer { justify-content:center; align-items:center; flex-direction:column; padd
   .films-page .category-card,.films-page .category-card:first-child,.films-page .category-card:not(:first-child) { min-height:62svh; }
   .services-hero aside { grid-template-columns:auto 1fr; }
   .services-hero.services-hero-minimal { min-height:150px; padding-bottom:2.5rem; }
+  .about-hero { grid-template-columns:minmax(0,1fr); padding:5rem 7vw; }
+  .about-hero-copy { min-width:0; }
+  .about-hero-copy h1 { max-width:100%; font-size:clamp(3.1rem,14vw,4rem); overflow-wrap:anywhere; }
+  .about-hero figure,.about-hero video { min-width:0; max-width:100%; }
 }
 
 @media (max-width:520px) {
