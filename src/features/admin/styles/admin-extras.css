@@ -337,6 +337,44 @@
 .admin-sidebar nav a:hover { border-color: #243148; color: #fff; background: #121d30; }
 .admin-sidebar nav a.active { border-color: #294a85; color: #eff6ff; background: #172554; box-shadow: inset 3px 0 #60a5fa; }
 .admin-nav-badge { min-width: 20px; height: 20px; display: inline-grid; place-items: center; margin-left: auto; padding: 0 6px; border-radius: 99px; color: #fff; background: #dc2626; font-size: 9px; font-weight: 800; line-height: 1; }
+.admin-guide-trigger { width: 100%; min-height: 40px; display: flex; align-items: center; gap: 9px; margin-top: 12px; padding: 0 11px; border: 1px solid #243148; border-radius: 8px; color: #cbd5e1; background: #121d30; font: 650 11px inherit; cursor: pointer; }
+.admin-guide-trigger:hover { color: #fff; border-color: #365077; }
+.admin-guide-trigger > span { width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; color: #0f172a; background: #93c5fd; font-size: 10px; font-weight: 850; }
+.admin-guide-overlay { position: fixed; z-index: 200; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(2,6,23,.68); backdrop-filter: blur(3px); }
+.admin-guide-dialog { width: min(820px,100%); max-height: min(720px,92svh); display: flex; flex-direction: column; overflow: hidden; border: 1px solid #dbe2ea; border-radius: 14px; color: #1e293b; background: #fff; box-shadow: 0 30px 80px rgba(2,6,23,.32); }
+.admin-guide-dialog > header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 20px; border-bottom: 1px solid #e5eaf0; }
+.admin-guide-dialog > header span,.admin-guide-layout article > span { color: var(--admin-blue); font-size: 8px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.admin-guide-dialog > header h2 { margin: 4px 0 0; font-size: 20px; }
+.admin-guide-dialog > header button { width: 34px; height: 34px; border: 0; border-radius: 7px; color: #64748b; background: #f1f5f9; font-size: 21px; cursor: pointer; }
+.admin-guide-layout { min-height: 0; display: grid; grid-template-columns: 190px 1fr; overflow: hidden; }
+.admin-guide-layout > nav { display: grid; align-content: start; gap: 3px; padding: 14px; border-right: 1px solid #e5eaf0; background: #f8fafc; }
+.admin-guide-layout > nav button { min-height: 38px; padding: 0 10px; border: 0; border-radius: 7px; color: #64748b; background: transparent; font: 650 10px inherit; text-align: left; cursor: pointer; }
+.admin-guide-layout > nav button.active { color: #1d4ed8; background: #dbeafe; }
+.admin-guide-layout > article { overflow-y: auto; padding: 22px; }
+.admin-guide-layout article h3 { margin: 6px 0; font-size: 20px; }
+.admin-guide-layout article > p { margin: 0; color: #64748b; font-size: 11px; line-height: 1.5; }
+.admin-guide-layout ol { display: grid; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+.admin-guide-layout li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; padding: 11px; border: 1px solid #e5eaf0; border-radius: 8px; }
+.admin-guide-layout li > i { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; color: #1d4ed8; background: #dbeafe; font-size: 9px; font-style: normal; font-weight: 800; }
+.admin-guide-layout li strong { font-size: 11px; }
+.admin-guide-layout li p { margin: 4px 0 0; color: #64748b; font-size: 9px; line-height: 1.45; }
+.admin-guide-layout li a { display: inline-block; margin-top: 7px; color: var(--admin-blue); font-size: 9px; font-weight: 750; text-decoration: none; }
+.admin-workflow-legend { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.admin-workflow-legend span,.admin-workflow-step > span { padding: 4px 7px; border-radius: 99px; font-size: 7px; font-weight: 800; text-transform: uppercase; }
+.admin-workflow-legend .admin,.admin-workflow-step.admin > span { color: #1d4ed8; background: #dbeafe; }
+.admin-workflow-legend .system,.admin-workflow-step.system > span { color: #6d28d9; background: #ede9fe; }
+.admin-workflow-legend .client,.admin-workflow-step.client > span { color: #047857; background: #d1fae5; }
+.admin-workflow-map { display: grid; gap: 12px; margin-top: 15px; }
+.admin-workflow-map > section { padding: 12px; border: 1px solid #e5eaf0; border-radius: 9px; background: #fcfdff; }
+.admin-workflow-map h4 { margin: 0 0 10px; color: #334155; font-size: 11px; }
+.admin-workflow-map > section > div { display: flex; align-items: stretch; gap: 17px; overflow-x: auto; padding-bottom: 3px; }
+.admin-workflow-step { position: relative; min-width: 112px; display: grid; align-content: start; justify-items: start; gap: 6px; padding: 9px; border: 1px solid #e5eaf0; border-radius: 7px; background: #fff; }
+.admin-workflow-step > strong { color: #475569; font-size: 8px; line-height: 1.35; }
+.admin-workflow-step > i { position: absolute; top: 50%; right: -15px; color: #94a3b8; font-size: 12px; font-style: normal; transform: translateY(-50%); }
+.admin-guide-dialog > footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 12px 20px; border-top: 1px solid #e5eaf0; }
+.admin-guide-dialog > footer small { color: #64748b; font-size: 9px; }
+.admin-guide-dialog > footer button { min-height: 34px; padding: 0 14px; border: 0; border-radius: 7px; color: #fff; background: var(--admin-blue); font: 750 9px inherit; cursor: pointer; }
+@media(max-width:620px){.admin-guide-overlay{padding:8px}.admin-guide-dialog{max-height:96svh}.admin-guide-layout{grid-template-columns:1fr;overflow-y:auto}.admin-guide-layout>nav{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid #e5eaf0}.admin-guide-layout>nav button{min-width:max-content}.admin-guide-layout>article{overflow:visible;padding:17px}.admin-guide-dialog>footer{align-items:flex-start;flex-direction:column}.admin-guide-dialog>footer button{align-self:flex-end}.admin-guide-trigger{margin-bottom:10px}}
 .admin-user { border-top-color: #263248; }
 .admin-user > span { color: #dbeafe; background: #1e3a8a; }
 .admin-user b { color: #f8fafc; }

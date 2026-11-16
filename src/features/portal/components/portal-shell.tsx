@@ -5,6 +5,7 @@ import { useState } from "react";
 import { LogoutButton } from "@/features/auth/components/logout-button";
 import { BrandLogo } from "@/features/marketing/components/brand-logo";
 import { PortalLiveRefresh } from "./portal-live-refresh";
+import { PortalGuide } from "./portal-guide";
 
 const links = [
   ["Overview", "/portal", "grid"],
@@ -60,6 +61,7 @@ export function PortalShell({ children, clientId, clientName, coupleName, badges
             return <a className={active ? "active" : ""} href={href} key={href} onClick={() => setMenuOpen(false)}><PortalIcon name={icon}/><span>{label}</span>{count ? <strong className="portal-nav-badge" aria-label={`${count} items need attention`}>{count > 99 ? "99+" : count}</strong> : null}</a>;
           })}
         </nav>
+        <PortalGuide />
         <div className="portal-sidebar-footer"><a href="/">← Website</a><LogoutButton /></div>
       </aside>
       {menuOpen ? <button className="portal-backdrop" type="button" aria-label="Close navigation" onClick={() => setMenuOpen(false)} /> : null}

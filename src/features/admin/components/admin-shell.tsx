@@ -6,6 +6,7 @@ import { LogoutButton } from "@/features/auth/components/logout-button";
 import { BrandLogo } from "@/features/marketing/components/brand-logo";
 import { AdminToastHost } from "./admin-toast-host";
 import { AdminNavLiveRefresh } from "./admin-nav-live-refresh";
+import { AdminGuide } from "./admin-guide";
 
 const links = [
   ["Dashboard", "/admin"],
@@ -31,6 +32,7 @@ export function AdminShell({ children, name, badges }: { children: React.ReactNo
         const count = badges[href] || 0;
         return <Link className={active ? "active" : ""} href={href} key={label}><span>{label}</span>{count ? <strong className="admin-nav-badge" aria-label={`${count} items need attention`}>{count > 99 ? "99+" : count}</strong> : null}</Link>;
       })}</nav>
+      <AdminGuide />
       <div className="admin-user"><span>{name.slice(0, 1)}</span><div><b>{name}</b><small>Studio owner</small></div></div>
       <LogoutButton />
     </aside>
