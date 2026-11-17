@@ -174,9 +174,11 @@
 .portal-lightbox > header button { font:300 28px/1 Arial,sans-serif; }
 .portal-lightbox-stage { width:100%; height:100%; display:grid; grid-template-columns:64px 1fr 64px; align-items:center; }
 .portal-lightbox-stage > button { width:42px; height:60px; justify-self:center; border:0; color:#fff; background:transparent; font:200 42px/1 Arial,sans-serif; cursor:pointer; opacity:.7; }
+.portal-lightbox-stage > button.previous { grid-column:1; }
+.portal-lightbox-stage > button.next { grid-column:3; }
 .portal-lightbox-stage > button:hover { opacity:1; }
-.portal-lightbox figure { min-width:0; max-width:100%; max-height:100svh; display:grid; place-items:center; margin:0; padding:78px 0 44px; }
-.portal-lightbox figure img,.portal-lightbox figure video { max-width:100%; max-height:calc(100svh - 138px); display:block; object-fit:contain; }
+.portal-lightbox figure { grid-column:2; grid-row:1; width:100%; min-width:0; max-width:100%; max-height:100svh; display:grid; place-items:center; justify-self:stretch; margin:0; padding:78px 0 44px; }
+.portal-lightbox figure img,.portal-lightbox figure video { width:auto; max-width:100%; height:auto; max-height:calc(100svh - 138px); display:block; object-fit:contain; }
 .portal-lightbox figcaption { margin-top:11px; color:#b7b7b7; font:400 11px/1.45 Georgia,"Times New Roman",serif; text-align:center; }
 .portal-lightbox-loading,.portal-lightbox-error { min-width:min(360px,70vw); display:grid; justify-items:center; gap:10px; padding:28px; color:#d0d0d0; text-align:center; }
 .portal-lightbox-loading span { width:28px; height:28px; border:2px solid rgba(255,255,255,.2); border-top-color:#fff; border-radius:50%; animation:portal-gallery-spin .8s linear infinite; }
