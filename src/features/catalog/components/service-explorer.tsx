@@ -50,7 +50,7 @@ export function ServiceExplorer() {
           );
         })}
       </div>
-      <p className="service-price-note">Amounts shown are the current listed prices in AUD. Final pricing will be confirmed in your tailored proposal.</p>
+      <p className="service-price-note">Amounts shown are the current listed prices in AUD—final pricing will be confirmed in your tailored proposal</p>
     </div>
   );
 }

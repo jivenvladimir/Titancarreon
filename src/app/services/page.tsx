@@ -9,11 +9,11 @@ export default function ServicesPage() {
   return (
     <MarketingPageShell>
       <main className="marketing-page services-page">
-        <section className="services-manifesto scroll-reveal"><span className="eyebrow">Collections</span><p>Choose what feels true to your day. We’ll shape the rest around it.</p><small>Simply held.<br />Beautifully remembered.</small></section>
+        <section className="services-manifesto scroll-reveal"><span className="eyebrow">Collections</span><p>Choose what feels true to your day—we’ll shape the rest around it</p><small>Simply held<br />Beautifully remembered</small></section>
 
         <section className="standalone-services"><header className="catalogue-heading"><span>Collection guide</span><span>Pricing in AUD</span></header><ServiceExplorer /></section>
 
-        <section className="page-cta services-cta"><span className="eyebrow">Something more personal?</span><h2>Tell us what you’re dreaming of.</h2><div><Link className="button" href="/contact">Start an inquiry</Link><Link className="button secondary" href="/book">Check your date</Link></div></section>
+        <section className="page-cta services-cta"><span className="eyebrow">Something more personal?</span><h2>Tell us what you’re dreaming of</h2><div><Link className="button" href="/contact">Start an inquiry</Link><Link className="button secondary" href="/book">Check your date</Link></div></section>
       </main>
     </MarketingPageShell>
   );

@@ -37,7 +37,7 @@ export default function FilmsPage() {
           <header className="showreel-heading scroll-reveal">
             <span className="eyebrow">Latest motion work</span>
             <h2 id="showreel-title">Showreels</h2>
-            <p>Short films from celebrations and live events, edited around the atmosphere and energy of the day.</p>
+            <p>Short films from celebrations and live events, edited around the atmosphere and energy of the day</p>
           </header>
           <div className="showreel-grid">
             <article className="showreel-card scroll-reveal">
