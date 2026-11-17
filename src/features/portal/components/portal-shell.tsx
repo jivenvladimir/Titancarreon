@@ -47,7 +47,7 @@ export function PortalShell({ children, clientId, clientName, coupleName, badges
         <button className="portal-menu-button" type="button" aria-expanded={menuOpen} aria-label={menuOpen ? "Close navigation" : "Open navigation"} onClick={() => setMenuOpen((open) => !open)}><span /><span /><span /></button>
         <div className="portal-breadcrumb"><strong>{currentLabel}</strong></div>
         <div className="portal-topbar-actions">
-          <a className="portal-help" href="mailto:info.titanfilms@gmail.com">Help</a>
+          <a className="portal-help" href="mailto:hello@titancarreonfilms.com">Help</a>
           <div className="portal-account"><span className="portal-avatar">{initials}</span><span className="portal-client-name">{clientName}<small>Client account</small></span></div>
         </div>
       </header>

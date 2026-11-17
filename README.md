@@ -58,7 +58,7 @@ The platform uses flat collections including `inquiries`, `bookingRequests`, `av
 
 ## Production services
 
-Set the Firebase values plus `NEXT_PUBLIC_APP_URL`, `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, and a strong `CRON_SECRET` in the production environment. Payment options are managed in `/admin/payments`, saved to the flat `paymentMethods` Firestore collection, and shown only inside authenticated client portals when active.
+Set the Firebase values plus `NEXT_PUBLIC_APP_URL=https://titancarreonfilms.com`, `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, and a strong `CRON_SECRET` in the production environment. Payment options are managed in `/admin/payments`, saved to the flat `paymentMethods` Firestore collection, and shown only inside authenticated client portals when active.
 
 Vercel calls `/api/cron/payment-reminders` daily at 22:00 UTC. The secured job creates due-date or overdue portal notifications and sends email reminders 14, 7, 3, and 0 days before a payment, then 1, 7, and 14 days after. Every attempt is recorded in `emailDeliveries` so repeated scheduler calls do not duplicate messages. Each instalment also has a protected printable invoice under `/portal/invoices/[paymentId]`.
 

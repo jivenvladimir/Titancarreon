@@ -14,7 +14,7 @@ export default function ContactPage() {
         </header>
 
         <section className="dedicated-contact">
-          <div className="contact-studio-copy"><span className="eyebrow">Studio details</span><h2>A direct line<br />to the studio.</h2><p>Your inquiry is saved directly to our system so it can move from first reply through booking and delivery.</p><ol><li><span>01</span>Send the essentials</li><li><span>02</span>Receive availability</li><li><span>03</span>Shape your collection</li></ol><address><a href="mailto:info.titanfilms@gmail.com">info.titanfilms@gmail.com</a><a href="tel:+61417695935">+61 417 695 935</a><span>Austral, NSW · Available for travel</span></address></div>
+          <div className="contact-studio-copy"><span className="eyebrow">Studio details</span><h2>A direct line<br />to the studio.</h2><p>Your inquiry is saved directly to our system so it can move from first reply through booking and delivery.</p><ol><li><span>01</span>Send the essentials</li><li><span>02</span>Receive availability</li><li><span>03</span>Shape your collection</li></ol><address><a href="mailto:hello@titancarreonfilms.com">hello@titancarreonfilms.com</a><a href="tel:+61417695935">+61 417 695 935</a><span>Austral, NSW · Available for travel</span></address></div>
           <div className="contact-form-wrap"><span className="contact-form-kicker">Private inquiry · Usually answered within 1–2 business days</span><InquiryForm /></div>
         </section>
       </main>

@@ -16,7 +16,7 @@ export default function PrivacyPage() {
         <h2>How it is used</h2>
         <p>Your information is used to respond to inquiries, manage bookings, communicate about your project, and meet legal or accounting obligations. We do not sell your personal information.</p>
         <h2>Contact</h2>
-        <p>For a privacy request, email <a href="mailto:info.titanfilms@gmail.com">info.titanfilms@gmail.com</a>.</p>
+        <p>For a privacy request, email <a href="mailto:hello@titancarreonfilms.com">hello@titancarreonfilms.com</a>.</p>
         <a className="button" href="/">Return home</a>
       </section>
     </main>

@@ -78,7 +78,7 @@
     const subject = encodeURIComponent(`Wedding inquiry — ${data.get('names')} — ${collection}`);
     const body = encodeURIComponent(`Names: ${data.get('names')}\nEmail: ${data.get('email')}\nPhone: ${data.get('phone')}\nDate: ${data.get('date')}\nLocation: ${data.get('location')}\nCoverage: ${data.get('coverage')}\nCollection: ${data.get('package') || 'Not selected'}\nDuration: ${data.get('duration') || 'Not selected'}\nListed amount: ${data.get('amount') || 'Not selected'}\n\nStory:\n${data.get('story')}`);
     form.querySelector('.status').textContent = 'Opening your email app…';
-    location.href = `mailto:info.titanfilms@gmail.com?subject=${subject}&body=${body}`;
+    location.href = `mailto:hello@titancarreonfilms.com?subject=${subject}&body=${body}`;
     });
   }
 })();
