@@ -29,7 +29,7 @@ export function InquiryForm() {
     setSubmitting(true);
     try {
       const response = await fetch("/api/booking-requests", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
-        source: "contact_form", names: data.get("names"), email: data.get("email"), date: data.get("date"), location: data.get("location"), coverage: data.get("coverage"), collection: selectedCollection, packageCode: selectedPackageCode, story: data.get("story"),
+        source: "contact_form", names: data.get("names"), email: data.get("email"), phone: data.get("phone"), date: data.get("date"), location: data.get("location"), coverage: data.get("coverage"), collection: selectedCollection, packageCode: selectedPackageCode, story: data.get("story"),
       }) });
       const result = await response.json() as { reference?: string; error?: string; field?: string };
       if (!response.ok) {
@@ -57,14 +57,17 @@ export function InquiryForm() {
         <div className="field"><label htmlFor="email">Email</label><input id="email" name="email" type="email" required autoComplete="email" placeholder="you@example.com" /></div>
       </div>
       <div className="field-row">
+        <div className="field"><label htmlFor="phone">Mobile number</label><input id="phone" name="phone" type="tel" required minLength={7} maxLength={30} autoComplete="tel" inputMode="tel" placeholder="+61 4XX XXX XXX" /></div>
         <div className="field"><label htmlFor="date">Wedding date <span>Optional</span></label><input id="date" name="date" type="date" /></div>
-        <div className="field"><label htmlFor="location">Venue or location <span>Optional</span></label><input id="location" name="location" placeholder="Sydney, NSW" /></div>
       </div>
-      <div className="field">
-        <label htmlFor="coverage">Coverage</label>
-        <select id="coverage" name="coverage" value={coverage} onChange={(event) => setCoverage(event.target.value)}>
-          <option>Photography</option><option>Cinematography</option><option>Photo + Film</option><option>Extended Cultural Wedding</option><option>Not sure yet</option>
-        </select>
+      <div className="field-row">
+        <div className="field"><label htmlFor="location">Venue or location <span>Optional</span></label><input id="location" name="location" placeholder="Sydney, NSW" /></div>
+        <div className="field">
+          <label htmlFor="coverage">Coverage</label>
+          <select id="coverage" name="coverage" value={coverage} onChange={(event) => setCoverage(event.target.value)}>
+            <option>Photography</option><option>Cinematography</option><option>Photo + Film</option><option>Extended Cultural Wedding</option><option>Not sure yet</option>
+          </select>
+        </div>
       </div>
       <div className="field"><label htmlFor="story">What should the story feel like? <span>Optional</span></label><textarea id="story" name="story" placeholder="Tell us what you want to remember..." /></div>
       <button className="submit" type="submit" disabled={submitting}>{submitting ? "Sending…" : "Send inquiry →"}</button>
