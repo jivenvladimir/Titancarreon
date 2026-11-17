@@ -1,6 +1,11 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
+import { findServiceByCode, serviceCategories } from "@/features/catalog/data/services";
+
+function coverageForCategory(category: string) {
+  return category === "Photo & Cinematography" ? "Photo + Film" : category;
+}
 
 export function InquiryForm() {
   const [status, setStatus] = useState("");
@@ -13,13 +18,28 @@ export function InquiryForm() {
     const params = new URLSearchParams(window.location.search);
     const selected = params.get("service");
     if (selected) setCoverage(selected);
-    setSelectedPackageCode(params.get("code") || "");
+    const packageCode = params.get("code") || "";
+    setSelectedPackageCode(packageCode);
+    const service = findServiceByCode(packageCode);
+    if (service) {
+      setCoverage(coverageForCategory(service.category));
+      setSelectedCollection(`${service.displayName} · ${service.duration} · ${service.price}`);
+      return;
+    }
     const packageName = params.get("package");
     if (packageName) {
       const details = [packageName, params.get("duration"), params.get("amount")].filter(Boolean).join(" · ");
       setSelectedCollection(details);
     }
   }, []);
+
+  function selectPackage(packageCode: string) {
+    setSelectedPackageCode(packageCode);
+    const service = findServiceByCode(packageCode);
+    if (!service) return setSelectedCollection("");
+    setCoverage(coverageForCategory(service.category));
+    setSelectedCollection(`${service.displayName} · ${service.duration} · ${service.price}`);
+  }
 
   async function submitInquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -68,6 +88,13 @@ export function InquiryForm() {
             <option>Photography</option><option>Cinematography</option><option>Photo + Film</option><option>Extended Cultural Wedding</option><option>Not sure yet</option>
           </select>
         </div>
+      </div>
+      <div className="field">
+        <label htmlFor="packageCode">Service package</label>
+        <select id="packageCode" name="packageCode" value={selectedPackageCode} onChange={(event) => selectPackage(event.target.value)}>
+          <option value="">Not sure yet / custom collection</option>
+          {serviceCategories.map((category) => <optgroup label={category.label} key={category.label}>{category.services.map((service) => <option value={service.code} key={service.code}>{service.name} · {service.duration} · {service.price}</option>)}</optgroup>)}
+        </select>
       </div>
       <div className="field"><label htmlFor="story">What should the story feel like? <span>Optional</span></label><textarea id="story" name="story" placeholder="Tell us what you want to remember..." /></div>
       <button className="submit" type="submit" disabled={submitting}>{submitting ? "Sending…" : "Send inquiry →"}</button>
