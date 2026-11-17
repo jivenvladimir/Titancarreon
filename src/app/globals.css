@@ -169,6 +169,8 @@ footer { padding: 1.6rem 4vw 2.2rem; display: flex; justify-content: space-betwe
 .auth-shell h1 { margin: .8rem 0 1rem; font: 600 clamp(2.5rem,4.8vw,4.25rem)/1.02 var(--sans); letter-spacing: -.04em; }
 .auth-shell > section > p { max-width: 460px; margin:0; color: rgba(255,255,255,.64); font: .98rem/1.65 var(--sans); }
 .auth-form { display: grid; gap: 1.15rem; margin-top: 2.4rem; padding: 2rem; border: 1px solid rgba(255,255,255,.2); }
+.auth-invite-email { margin:0 0 .2rem; color:rgba(255,255,255,.62); font:500 .76rem/1.5 var(--sans); }
+.auth-invite-email strong { color:#fff; font-weight:650; }
 .auth-form label { margin-bottom:.55rem; color: rgba(255,255,255,.58); font:700 .66rem/1.4 var(--sans); letter-spacing:.11em; }
 .auth-form input { padding:.85rem 0; color: #fff; font:400 1rem/1.4 var(--sans); }
 .auth-form button, .auth-primary-link { min-height: 50px; display: inline-flex; align-items: center; justify-content: center; padding: .9rem 1.1rem; border: 1px solid #d1aa6d; color: #171814; background: #d1aa6d; font:800 .66rem/1.2 var(--sans); letter-spacing: .12em; text-decoration: none; text-transform: uppercase; cursor: pointer; }

@@ -2,27 +2,7 @@ import { cookies } from "next/headers";
 import { SESSION_COOKIE_NAME, SESSION_DURATION_MS } from "@/shared/config/firebase";
 import { isSameOrigin } from "@/shared/http/origin";
 import { createSessionToken, SessionConfigurationError } from "@/features/auth/server/session-token";
-
-class FirebaseWebConfigurationError extends Error {}
-
-async function verifyFirebaseIdToken(idToken: string) {
-  const apiKey = process.env.NEXT_PUBLIC_FIREBASE_API_KEY;
-  if (!apiKey) throw new FirebaseWebConfigurationError();
-
-  const response = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${encodeURIComponent(apiKey)}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ idToken }),
-    cache: "no-store",
-  });
-  const result = await response.json() as { users?: Array<{ localId?: string; email?: string; displayName?: string; disabled?: boolean }> };
-  const user = result.users?.[0];
-  if (!response.ok || !user?.localId || user.disabled) throw new Error("Firebase rejected the ID token.");
-
-  const payload = JSON.parse(Buffer.from(idToken.split(".")[1] || "", "base64url").toString("utf8")) as { exp?: number };
-  if (!payload.exp || payload.exp <= Math.floor(Date.now() / 1000)) throw new Error("The Firebase ID token has expired.");
-  return { uid: user.localId, email: user.email || null, name: user.displayName || null, expiresAt: payload.exp };
-}
+import { FirebaseWebConfigurationError, verifyFirebaseIdToken } from "@/features/auth/server/firebase-web-token";
 
 export async function POST(request: Request) {
   if (!isSameOrigin(request)) return Response.json({ error: "Invalid request origin." }, { status: 403 });
