@@ -131,6 +131,9 @@ export type GalleryItemRecord = {
   type: "video" | "photo";
   storagePath: string | null;
   playbackUrl: string | null;
+  fileName?: string | null;
+  contentType?: string | null;
+  size?: number | null;
   downloadable: boolean;
   sortOrder: number;
 };
@@ -138,7 +141,9 @@ export type GalleryItemRecord = {
 export type ContractRecord = {
   id: string; studioId: string; clientId: string; bookingId: string; title: string;
   status: "draft" | "awaiting_signature" | "signed" | "void"; terms: string;
-  signerName: string | null; signedAt: string | null;
+  signerName: string | null; partnerSignerName?: string | null; signedAt: string | null;
+  templateStoragePath?: string | null; templateFileName?: string | null; templateContentType?: string | null;
+  templateSize?: number | null; templateUploadedAt?: string | null; signedTemplateStoragePath?: string | null;
 };
 
 export type NotificationRecord = {

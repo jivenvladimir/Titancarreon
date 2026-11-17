@@ -1,7 +1,17 @@
 import { formatDate } from "@/features/portal/domain/format";
+import { GalleryViewer } from "@/features/portal/components/gallery-viewer";
 import { getPortalData } from "@/features/portal/server/portal-service";
 
 export default async function GalleryPage() {
   const { gallery, galleryItems } = await getPortalData("/portal/gallery");
-  return <div className="portal-page"><header className="portal-page-head"><div><span className="portal-eyebrow">Private gallery</span><h1>{gallery ? gallery.title : "Coming soon"}</h1></div></header>{galleryItems.length ? <section className="portal-gallery-grid">{galleryItems.map((item) => <article className="portal-gallery-card" key={item.id}>{item.type === "video" ? <video controls playsInline preload="metadata" src={`/api/portal/media/${item.id}`} /> : <img alt={item.title} src={`/api/portal/media/${item.id}`} />}<div><h2>{item.title}</h2><p>{item.detail}</p>{gallery?.downloadEnabled && item.downloadable ? <a href={`/api/portal/media/${item.id}`} target="_blank">Open original →</a> : null}</div></article>)}</section> : <section className="portal-panel"><span className="portal-eyebrow">No media yet</span><h2>We’ll notify you when it’s ready.</h2></section>} {gallery ? <section className="portal-section"><article className="portal-panel portal-access-note"><span className="portal-eyebrow">Private</span><p className="portal-muted">Account protected{gallery.expiresAt ? ` · Available until ${formatDate(gallery.expiresAt)}` : ""}</p></article></section> : null}</div>;
+  return <div className="portal-page portal-gallery-page">
+    <header className="portal-gallery-head">
+      <div><span className="portal-eyebrow">Your private collection</span><h1>{gallery ? gallery.title : "Coming soon"}</h1></div>
+      {gallery ? <p>Photographs and films from your day, gathered in one quiet place.</p> : null}
+    </header>
+    {galleryItems.length
+      ? <GalleryViewer items={galleryItems} downloadEnabled={Boolean(gallery?.downloadEnabled)} />
+      : <section className="portal-panel portal-gallery-empty"><span className="portal-eyebrow">No media yet</span><h2>We’ll notify you when it’s ready.</h2><p>Your finished photographs and films will appear here.</p></section>}
+    {gallery ? <footer className="portal-gallery-access"><span>Private collection</span><p>Protected by your client account{gallery.expiresAt ? ` · Available until ${formatDate(gallery.expiresAt)}` : ""}</p></footer> : null}
+  </div>;
 }

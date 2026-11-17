@@ -42,7 +42,7 @@ const sections = [
     title: "Keep every production moving",
     intro: "Each project displays its current stage and the next client or studio action.",
     steps: [
-      ["Open the project", "Click a project card to view the contract, questionnaire, payments, gallery, and activity together.", "/admin/projects"],
+      ["Open the project", "Click a project card to upload the client PDF contract, then manage the questionnaire, payments, gallery, and activity together.", "/admin/projects"],
       ["Update the stage", "Progress is calculated automatically from Planning, Captured, Editing, Review, and Delivered."],
       ["Write a client update", "Saving a production update also creates a portal notification for the client."],
     ],
