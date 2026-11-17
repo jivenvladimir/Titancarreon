@@ -178,7 +178,13 @@
 .portal-lightbox figure { min-width:0; max-width:100%; max-height:100svh; display:grid; place-items:center; margin:0; padding:78px 0 44px; }
 .portal-lightbox figure img,.portal-lightbox figure video { max-width:100%; max-height:calc(100svh - 138px); display:block; object-fit:contain; }
 .portal-lightbox figcaption { margin-top:11px; color:#b7b7b7; font:400 11px/1.45 Georgia,"Times New Roman",serif; text-align:center; }
+.portal-lightbox-loading,.portal-lightbox-error { min-width:min(360px,70vw); display:grid; justify-items:center; gap:10px; padding:28px; color:#d0d0d0; text-align:center; }
+.portal-lightbox-loading span { width:28px; height:28px; border:2px solid rgba(255,255,255,.2); border-top-color:#fff; border-radius:50%; animation:portal-gallery-spin .8s linear infinite; }
+.portal-lightbox-loading p,.portal-lightbox-error p { margin:0; color:#a7a7a7; font-size:11px; line-height:1.5; }
+.portal-lightbox-error strong { font:500 20px/1.2 Georgia,"Times New Roman",serif; }
+.portal-lightbox-error a { min-height:38px; display:inline-flex; align-items:center; justify-content:center; margin-top:6px; padding:0 15px; border:1px solid rgba(255,255,255,.38); color:#fff; font-size:10px; font-weight:650; text-decoration:none; text-transform:uppercase; }
 @keyframes portal-lightbox-in { from { opacity:0; } to { opacity:1; } }
+@keyframes portal-gallery-spin { to { transform:rotate(360deg); } }
 .portal-form-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; }
 .portal-profile-form { padding: 18px; border: 1px solid var(--portal-line); border-radius: 10px; background: #fff; }
 .portal-profile-form label { display: grid; gap: 7px; }

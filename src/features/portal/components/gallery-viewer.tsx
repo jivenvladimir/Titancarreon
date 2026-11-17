@@ -23,6 +23,8 @@ function ExpandIcon() {
 
 export function GalleryViewer({ downloadEnabled, items }: GalleryViewerProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [previewError, setPreviewError] = useState("");
   const activeItem = activeIndex === null ? null : items[activeIndex];
 
   useEffect(() => {
@@ -43,6 +45,30 @@ export function GalleryViewer({ downloadEnabled, items }: GalleryViewerProps) {
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [activeIndex, items.length]);
+
+  useEffect(() => {
+    if (activeIndex === null) {
+      setPreviewUrl(null);
+      setPreviewError("");
+      return;
+    }
+
+    const controller = new AbortController();
+    const item = items[activeIndex];
+    setPreviewUrl(null);
+    setPreviewError("");
+    void fetch(`${mediaUrl(item)}?preview=1`, { cache: "no-store", signal: controller.signal })
+      .then(async (response) => {
+        const result = await response.json() as { url?: string; error?: string };
+        if (!response.ok || !result.url) throw new Error(result.error || "Preview unavailable");
+        setPreviewUrl(result.url);
+      })
+      .catch((error: unknown) => {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+        setPreviewError("This preview could not be loaded. You can still download the original file.");
+      });
+    return () => controller.abort();
+  }, [activeIndex, items]);
 
   function move(direction: -1 | 1) {
     setActiveIndex((current) => current === null ? null : (current + direction + items.length) % items.length);
@@ -89,10 +115,11 @@ export function GalleryViewer({ downloadEnabled, items }: GalleryViewerProps) {
       <div className="portal-lightbox-stage">
         {items.length > 1 ? <button className="previous" type="button" onClick={() => move(-1)} aria-label="Previous item">‹</button> : null}
         <figure>
-          {activeItem.type === "video"
-            ? <video autoPlay controls playsInline src={mediaUrl(activeItem)} />
-            : <img alt={activeItem.title} src={mediaUrl(activeItem)} />}
-          {activeItem.detail ? <figcaption>{activeItem.detail}</figcaption> : null}
+          {!previewUrl && !previewError ? <div className="portal-lightbox-loading"><span /><p>Preparing preview…</p></div> : null}
+          {previewUrl && activeItem.type === "video" ? <video autoPlay controls playsInline src={previewUrl} /> : null}
+          {previewUrl && activeItem.type === "photo" ? <img alt={activeItem.title} src={previewUrl} /> : null}
+          {previewError ? <div className="portal-lightbox-error"><strong>Preview unavailable</strong><p>{previewError}</p>{downloadEnabled && activeItem.downloadable ? <a href={mediaUrl(activeItem, true)}>Download original</a> : null}</div> : null}
+          {previewUrl && activeItem.detail ? <figcaption>{activeItem.detail}</figcaption> : null}
         </figure>
         {items.length > 1 ? <button className="next" type="button" onClick={() => move(1)} aria-label="Next item">›</button> : null}
       </div>
